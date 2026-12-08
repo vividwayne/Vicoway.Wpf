@@ -1,0 +1,106 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.TooltipPage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="Tooltip 文字提示" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="鼠标悬停时在目标元素旁浮出的简短提示，支持 12 种方位与深浅两种配色。"
+                           Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="九种方向" Style="{StaticResource SectionTitleStyle}" />
+                        <Grid HorizontalAlignment="Center">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <co:VTooltip Text="Top Left 提示文字" Placement="TopStart" Margin="6">
+                                <co:VButton Content="上左" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Column="1" Text="Top Center 提示文字" Placement="Top" Margin="6">
+                                <co:VButton Content="上边" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Column="2" Text="Top Right 提示文字" Placement="TopEnd" Margin="6">
+                                <co:VButton Content="上右" />
+                            </co:VTooltip>
+
+                            <co:VTooltip Grid.Row="1" Text="Left Top 提示文字" Placement="LeftStart" Margin="6">
+                                <co:VButton Content="左上" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Row="1" Grid.Column="1" Text="Left Center 提示文字" Placement="Left" Margin="6">
+                                <co:VButton Content="左边" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Row="1" Grid.Column="2" Text="Left Bottom 提示文字" Placement="LeftEnd" Margin="6">
+                                <co:VButton Content="左下" />
+                            </co:VTooltip>
+
+                            <co:VTooltip Grid.Row="2" Text="Bottom Left 提示文字" Placement="BottomStart" Margin="6">
+                                <co:VButton Content="下左" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Row="2" Grid.Column="1" Text="Bottom Center 提示文字" Placement="Bottom" Margin="6">
+                                <co:VButton Content="下边" />
+                            </co:VTooltip>
+                            <co:VTooltip Grid.Row="2" Grid.Column="2" Text="Bottom Right 提示文字" Placement="BottomEnd" Margin="6">
+                                <co:VButton Content="下右" />
+                            </co:VTooltip>
+                        </Grid>
+                    </StackPanel>
+                    <Button Tag="九种方向" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="深浅主题" Style="{StaticResource SectionTitleStyle}" />
+                        <StackPanel Orientation="Horizontal">
+                            <co:VTooltip Text="深色提示" Placement="Top" Margin="0,0,12,0">
+                                <co:VButton Content="Dark" />
+                            </co:VTooltip>
+                            <co:VTooltip Text="浅色提示" Placement="Top" PopupEffect="Light">
+                                <co:VButton Content="Light" />
+                            </co:VTooltip>
+                        </StackPanel>
+                    </StackPanel>
+                    <Button Tag="深浅主题" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="富内容提示" Style="{StaticResource SectionTitleStyle}" />
+                        <co:VTooltip Placement="Right" PopupEffect="Light">
+                            <co:VTooltip.TipContent>
+                                <StackPanel Width="180">
+                                    <TextBlock Text="多行信息" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}" />
+                                    <TextBlock Text="第二行说明文字，可以放任意内容。"
+                                               TextWrapping="Wrap" Margin="0,4,0,0"
+                                               Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                                </StackPanel>
+                            </co:VTooltip.TipContent>
+                            <co:VButton Content="悬停看富内容" Type="Primary" />
+                        </co:VTooltip>
+                    </StackPanel>
+                    <Button Tag="富内容提示" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

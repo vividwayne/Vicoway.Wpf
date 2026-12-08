@@ -1,0 +1,81 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.PopoverPage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="Popover 弹出框" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="点一下或悬停弹出的信息卡片，可带标题与任意内容，比对话框更轻量。"
+                           Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="触发方式" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VPopover Placement="Bottom" Title="悬停触发" Trigger="Hover"
+                                         Body="鼠标移入按钮时弹出，移出后自动收起。"
+                                         Margin="0,0,10,10">
+                                <co:VButton Content="hover 激活" />
+                            </co:VPopover>
+
+                            <co:VPopover Title="点击触发" Trigger="Click"
+                                         Body="点击按钮弹出，再次点击或点空白处收起。"
+                                         Margin="0,0,10,10">
+                                <co:VButton Content="click 激活" Type="Primary" />
+                            </co:VPopover>
+
+                            <co:VPopover Title="焦点触发" Trigger="Focus" Placement="Right"
+                                         Body="获得键盘焦点时弹出。"
+                                         Margin="0,0,10,10">
+                                <co:VButton Content="focus 激活" />
+                            </co:VPopover>
+
+                            <co:VPopover Title="手动触发" Trigger="Manual"
+                                         Body="由 IsOpen 手动控制显示，这里绑定在按钮点击上。"
+                                         Margin="0,0,10,10">
+                                <co:VButton Content="manual 激活" Click="Manual_Click" />
+                            </co:VPopover>
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="触发方式" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="自定义内容与方位" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VPopover Placement="TopStart" Title="嵌套内容" BoxWidth="240" Margin="0,0,10,10">
+                                <co:VPopover.Body>
+                                    <StackPanel>
+                                        <TextBlock Text="Body 可以是任意元素，这里用一组标签 + 说明。"
+                                                   TextWrapping="Wrap" Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <co:VTag Content="标签一" Type="Primary" Margin="0,0,6,6" />
+                                            <co:VTag Content="标签二" Type="Success" Margin="0,0,6,6" />
+                                            <co:VTag Content="标签三" Type="Info" Margin="0,0,6,6" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </co:VPopover.Body>
+                                <co:VButton Content="右上角对齐" />
+                            </co:VPopover>
+
+                            <co:VPopover Placement="Bottom" Title="无箭头" ShowArrow="False" BoxWidth="180"
+                                         Body="ShowArrow=False 可隐藏小箭头。">
+                                <co:VButton Content="隐藏箭头" />
+                            </co:VPopover>
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="自定义内容与方位" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

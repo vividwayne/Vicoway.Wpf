@@ -1,0 +1,102 @@
+﻿<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.TimePickerPage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="TimePicker 时间选择器" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="点击输入框选择时、分、秒，也支持按显示格式手工输入。" Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="基础用法" Style="{StaticResource SectionTitleStyle}" />
+                        <co:VTimePicker x:Name="BasicTimePicker" Width="240" />
+                        <TextBlock Text="{Binding SelectedDate, ElementName=BasicTimePicker, StringFormat='当前 SelectedDate：{0}', TargetNullValue='未选择'}"
+                                   FontSize="13" Foreground="{DynamicResource VicowayPrimaryBrush}" Margin="0,12,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="基础用法"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="禁用与清空" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VTimePicker x:Name="ClearableTimePicker" Width="240" Margin="0,0,12,12" />
+                            <co:VTimePicker Width="240" IsEnabled="False" Margin="0,0,12,12" />
+                        </WrapPanel>
+                        <TextBlock Text="有值时显示清空按钮；禁用状态下不能打开或编辑。" FontSize="13" Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="禁用与清空"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="格式与尺寸" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VTimePicker x:Name="ShortTimePicker" Width="180" Size="Small" Format="HH:mm"
+                                           Margin="0,0,12,12" />
+                            <co:VTimePicker Width="220" Size="Large" Format="HH:mm:ss" Margin="0,0,12,12" />
+                            <co:VTimePicker x:Name="DefaultTimePicker" Width="220" DefaultValue="08:30" Margin="0,0,12,12" />
+                        </WrapPanel>
+                        <TextBlock Text="第三个没有选中值，打开时先显示默认值 08:30（DefaultValue），但不会变成选中值。"
+                                   FontSize="13" Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <TextBlock Text="Format 里没有的单位不显示：HH:mm 只有时和分。" FontSize="13"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <TextBlock Text="{Binding SelectedDate, ElementName=ShortTimePicker, StringFormat='HH:mm 对应值：{0:yyyy-MM-dd HH:mm:ss}'}"
+                                   FontSize="13" Foreground="{DynamicResource VicowayPrimaryBrush}" Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="格式与尺寸"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,16,0,16">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="任意时间范围" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VTimeRangePicker x:Name="BasicTimeRangePicker" Width="300" Margin="0,0,12,12" />
+                            <co:VTimeRangePicker x:Name="DefaultTimeRangePicker" Width="300"
+                                                  DefaultStart="09:00" DefaultEnd="18:00" Margin="0,0,12,12" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding StartDate, ElementName=BasicTimeRangePicker, StringFormat='当前范围：{0:HH:mm:ss}', TargetNullValue='未选择'}"
+                                   FontSize="13" Foreground="{DynamicResource VicowayPrimaryBrush}" />
+                        <TextBlock Text="{Binding EndDate, ElementName=BasicTimeRangePicker, StringFormat='至 {0:HH:mm:ss}', TargetNullValue=''}"
+                                   FontSize="13" Foreground="{DynamicResource VicowayPrimaryBrush}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="任意时间范围"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="固定时间点" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel>
+                            <co:VTimeSelect x:Name="BasicTimeSelect" Width="200" Margin="0,0,12,12" />
+                            <co:VTimeSelect x:Name="LimitedTimeSelect" Width="200" StartTime="00:00" EndTime="23:59" Step="02:00"
+                                            MinTime="08:00" MaxTime="20:00" Margin="0,0,12,12" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding Value, ElementName=BasicTimeSelect, StringFormat='当前值：{0}'}"
+                                   FontSize="13" Foreground="{DynamicResource VicowayPrimaryBrush}" />
+                        <TextBlock Text="右边那个每两小时一个点，08:00 之前、20:00 之后的点不可选。"
+                                   FontSize="13" Foreground="{DynamicResource VicowaySecondaryTextBrush}" Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="固定时间点"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

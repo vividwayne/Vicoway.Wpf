@@ -1,0 +1,65 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style TargetType="controls:VDivider">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowaySecondaryTextBrush}" />
+        <!-- 文案底色，需与所在容器背景一致，否则会透出下面的线 -->
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="Margin" Value="0,24" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VDivider">
+                    <Grid x:Name="Root">
+                        <Border x:Name="Line" Height="1" VerticalAlignment="Center"
+                                Background="{DynamicResource VicowayBorderLightBrush}" />
+
+                        <Border x:Name="TextHost" HorizontalAlignment="Center"
+                                Background="{TemplateBinding Background}" Padding="20,0">
+                            <ContentPresenter VerticalAlignment="Center"
+                                              TextElement.FontSize="13"
+                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                        </Border>
+
+                        <Border x:Name="VerticalLine" Width="1" Visibility="Collapsed"
+                                HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                                Background="{DynamicResource VicowayBorderLightBrush}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <!-- 没有文案时只留一条线 -->
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter TargetName="TextHost" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+
+                        <Trigger Property="ContentPosition" Value="Left">
+                            <Setter TargetName="TextHost" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="TextHost" Property="Padding" Value="0,0,20,0" />
+                        </Trigger>
+                        <Trigger Property="ContentPosition" Value="Right">
+                            <Setter TargetName="TextHost" Property="HorizontalAlignment" Value="Right" />
+                            <Setter TargetName="TextHost" Property="Padding" Value="20,0,0,0" />
+                        </Trigger>
+
+                        <!-- 竖向：只画一条竖线，上下撑满，文案不显示 -->
+                        <Trigger Property="Direction" Value="Vertical">
+                            <Setter TargetName="Line" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TextHost" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="VerticalLine" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Direction" Value="Vertical">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

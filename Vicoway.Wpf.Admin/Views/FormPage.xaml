@@ -1,0 +1,55 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.FormPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="表单" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}"
+                       Margin="0,0,0,18" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="2*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左：基础字段 -->
+                <Border Style="{StaticResource AdminCardStyle}">
+                    <StackPanel x:Name="Fields">
+                        <TextBlock Text="基础信息" Style="{StaticResource AdminPanelTitleStyle}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 右：开关 / 评分 / 上传 -->
+                <Border Grid.Column="2" Style="{StaticResource AdminCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="其他设置" Style="{StaticResource AdminPanelTitleStyle}" />
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <TextBlock Text="即时配送" Style="{StaticResource AdminLabelStyle}" />
+                            <co:VSwitch x:Name="ExpressSwitch" IsChecked="True" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <TextBlock Text="公开可见" Style="{StaticResource AdminLabelStyle}" />
+                            <co:VSwitch x:Name="PublicSwitch" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                            <TextBlock Text="满意度" Style="{StaticResource AdminLabelStyle}" />
+                            <co:VRate x:Name="Rate" Value="4" Max="5" ShowText="True" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <TextBlock Text="附件" Style="{StaticResource AdminLabelStyle}" HorizontalAlignment="Left" Margin="0,0,0,8" />
+                        <co:VUpload x:Name="Upload" Drag="True" Multiple="True" Limit="3" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                <co:VButton x:Name="SubmitButton" Content="立即创建" Type="Primary" Click="Submit_Click" />
+                <co:VButton Content="重置" Click="Reset_Click" Margin="10,0,0,0" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

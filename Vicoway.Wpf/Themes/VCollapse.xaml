@@ -1,0 +1,102 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style TargetType="controls:VCollapse">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Vertical" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VCollapse">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="controls:VCollapseItem">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VCollapseItem">
+                    <Border x:Name="Root" BorderBrush="{DynamicResource VicowayBorderLightBrush}" BorderThickness="0,0,0,1">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- 表头：整行可点击，箭头单独叠加在右侧以便用触发器控制 -->
+                            <Grid Grid.Row="0">
+                                <ToggleButton x:Name="PART_Header" Focusable="False" Cursor="Hand"
+                                              HorizontalContentAlignment="Stretch"
+                                              Content="{TemplateBinding Header}"
+                                              IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border x:Name="HeaderBd" Background="Transparent" MinHeight="46" Padding="0,12">
+                                                <ContentPresenter VerticalAlignment="Center"
+                                                                  TextElement.FontSize="14"
+                                                                  TextElement.FontWeight="SemiBold"
+                                                                  TextElement.Foreground="{DynamicResource VicowayTextBrush}" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="HeaderBd" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                                                </Trigger>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter TargetName="HeaderBd" Property="Opacity" Value="0.55" />
+                                                    <Setter Property="Cursor" Value="Arrow" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+
+                                <Path x:Name="Chevron" Data="M 0,0 L 5,5 L 0,10"
+                                      Stroke="{DynamicResource VicowaySecondaryTextBrush}" StrokeThickness="1.6"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                      HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
+                                      IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" />
+                            </Grid>
+
+                            <Border x:Name="PART_Content" Grid.Row="1"
+                                    Height="0" Visibility="Collapsed" ClipToBounds="True">
+                                <ContentPresenter Content="{TemplateBinding Content}"
+                                                  Margin="0,0,24,16"
+                                                  TextElement.FontSize="13"
+                                                  TextElement.Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="Chevron" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="90" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="ShowToggleIcon" Value="False">
+                            <Setter TargetName="Chevron" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

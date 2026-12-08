@@ -1,0 +1,14 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.NotFoundPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Text="404" FontSize="120" FontWeight="Bold" HorizontalAlignment="Center"
+                       Foreground="{DynamicResource VicowayPrimaryBrush}" />
+            <TextBlock Text="抱歉，你访问的页面不存在" FontSize="18" HorizontalAlignment="Center"
+                       Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,10,0,24" />
+            <co:VButton Content="返回首页" Type="Primary" HorizontalAlignment="Center" Click="Back_Click" />
+        </StackPanel>
+    </Grid>
+</UserControl>

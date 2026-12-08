@@ -1,0 +1,280 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style x:Key="VicowayPaginationButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryPressedBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryPressedBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="ButtonBorder" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayDisabledBrush}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="VicowayPaginationBackgroundButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource VicowayPaginationButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource VicowayPaginationButtonStyle}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallBackgroundButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource VicowayPaginationSmallButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+
+    <Style x:Key="VicowayPaginationItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Width" Value="32" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="PageBorder" Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="PageBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="PageBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="PageBorder" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="PageBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="Content" Value="…">
+                            <Setter TargetName="PageBorder" Property="BorderThickness" Value="0" />
+                            <Setter Property="IsEnabled" Value="False" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="VicowayPaginationBackgroundItemStyle" TargetType="ListBoxItem"
+           BasedOn="{StaticResource VicowayPaginationItemStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallItemStyle" TargetType="ListBoxItem"
+           BasedOn="{StaticResource VicowayPaginationItemStyle}">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="FontSize" Value="13" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallBackgroundItemStyle" TargetType="ListBoxItem"
+           BasedOn="{StaticResource VicowayPaginationSmallItemStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+
+
+    <Style x:Key="VicowayPaginationListStyle" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationItemStyle}" />
+    </Style>
+    <Style x:Key="VicowayPaginationBackgroundListStyle" TargetType="ListBox"
+           BasedOn="{StaticResource VicowayPaginationListStyle}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationBackgroundItemStyle}" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallListStyle" TargetType="ListBox"
+           BasedOn="{StaticResource VicowayPaginationListStyle}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationSmallItemStyle}" />
+    </Style>
+    <Style x:Key="VicowayPaginationSmallBackgroundListStyle" TargetType="ListBox"
+           BasedOn="{StaticResource VicowayPaginationListStyle}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationSmallBackgroundItemStyle}" />
+    </Style>
+
+    <!-- 大号（Size="Large"，对应 Element Plus 的 large） -->
+    <Style x:Key="VicowayPaginationLargeButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource VicowayPaginationButtonStyle}">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style x:Key="VicowayPaginationLargeBackgroundButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource VicowayPaginationLargeButtonStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+    <Style x:Key="VicowayPaginationLargeItemStyle" TargetType="ListBoxItem"
+           BasedOn="{StaticResource VicowayPaginationItemStyle}">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style x:Key="VicowayPaginationLargeBackgroundItemStyle" TargetType="ListBoxItem"
+           BasedOn="{StaticResource VicowayPaginationLargeItemStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+    </Style>
+    <Style x:Key="VicowayPaginationLargeListStyle" TargetType="ListBox"
+           BasedOn="{StaticResource VicowayPaginationListStyle}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationLargeItemStyle}" />
+    </Style>
+    <Style x:Key="VicowayPaginationLargeBackgroundListStyle" TargetType="ListBox"
+           BasedOn="{StaticResource VicowayPaginationListStyle}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayPaginationLargeBackgroundItemStyle}" />
+    </Style>
+
+    <Style x:Key="VicowayPaginationJumperStyle" TargetType="TextBox">
+        <Setter Property="Width" Value="48" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    </Style>
+
+    <Style TargetType="controls:VPagination">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VPagination">
+                    <!-- 左右两块面板：Layout 里 "->" / "->>" 之后的部件由控件移到右侧，
+                         中间一列吃掉剩余宽度，所以右侧是真正靠右的 -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel x:Name="LeftPanel" Orientation="Horizontal" VerticalAlignment="Center">
+                            <controls:VSelect x:Name="SizeSelector" Width="112" Size="Small" Margin="0,0,6,0" />
+                            <Button x:Name="PreviousButton" Content="‹" Style="{StaticResource VicowayPaginationButtonStyle}" />
+                            <ListBox x:Name="PageList" Style="{StaticResource VicowayPaginationListStyle}" />
+                            <Button x:Name="NextButton" Content="›" Style="{StaticResource VicowayPaginationButtonStyle}" Margin="0" />
+                            <StackPanel x:Name="JumperPanel" Orientation="Horizontal" Margin="12,0,0,0"
+                                        VerticalAlignment="Center">
+                                <TextBlock Text="前往" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="14" VerticalAlignment="Center" />
+                                <TextBox x:Name="JumperInput" Style="{StaticResource VicowayPaginationJumperStyle}"
+                                         Margin="0,0,8,0" />
+                                <TextBlock Text="页" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="14" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock x:Name="TotalText" Text="共 0 条" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="14"
+                                       VerticalAlignment="Center" Margin="6,0,0,0" />
+                        </StackPanel>
+                        <StackPanel x:Name="RightPanel" Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- 背景色单独一条，放在最前：尺寸相关的触发器写在后面才能覆盖它 -->
+                        <Trigger Property="PaginationBackground" Value="True">
+                            <Setter TargetName="PreviousButton" Property="Style" Value="{StaticResource VicowayPaginationBackgroundButtonStyle}" />
+                            <Setter TargetName="NextButton" Property="Style" Value="{StaticResource VicowayPaginationBackgroundButtonStyle}" />
+                            <Setter TargetName="PageList" Property="Style" Value="{StaticResource VicowayPaginationBackgroundListStyle}" />
+                        </Trigger>
+                        <Trigger Property="IsCompact" Value="True">
+                            <Setter TargetName="SizeSelector" Property="Height" Value="28" />
+                            <Setter TargetName="SizeSelector" Property="FontSize" Value="13" />
+                            <Setter TargetName="PreviousButton" Property="Style" Value="{StaticResource VicowayPaginationSmallButtonStyle}" />
+                            <Setter TargetName="NextButton" Property="Style" Value="{StaticResource VicowayPaginationSmallButtonStyle}" />
+                            <Setter TargetName="PageList" Property="Style" Value="{StaticResource VicowayPaginationSmallListStyle}" />
+                            <Setter TargetName="JumperInput" Property="Height" Value="28" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsCompact" Value="True" />
+                                <Condition Property="PaginationBackground" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PreviousButton" Property="Style" Value="{StaticResource VicowayPaginationSmallBackgroundButtonStyle}" />
+                            <Setter TargetName="NextButton" Property="Style" Value="{StaticResource VicowayPaginationSmallBackgroundButtonStyle}" />
+                            <Setter TargetName="PageList" Property="Style" Value="{StaticResource VicowayPaginationSmallBackgroundListStyle}" />
+                        </MultiTrigger>
+                        <Trigger Property="Size" Value="Large">
+                            <Setter Property="Height" Value="40" />
+                            <Setter TargetName="SizeSelector" Property="Height" Value="40" />
+                            <Setter TargetName="PreviousButton" Property="Style" Value="{StaticResource VicowayPaginationLargeButtonStyle}" />
+                            <Setter TargetName="NextButton" Property="Style" Value="{StaticResource VicowayPaginationLargeButtonStyle}" />
+                            <Setter TargetName="PageList" Property="Style" Value="{StaticResource VicowayPaginationLargeListStyle}" />
+                            <Setter TargetName="JumperInput" Property="Height" Value="40" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Size" Value="Large" />
+                                <Condition Property="PaginationBackground" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="PreviousButton" Property="Style" Value="{StaticResource VicowayPaginationLargeBackgroundButtonStyle}" />
+                            <Setter TargetName="NextButton" Property="Style" Value="{StaticResource VicowayPaginationLargeBackgroundButtonStyle}" />
+                            <Setter TargetName="PageList" Property="Style" Value="{StaticResource VicowayPaginationLargeBackgroundListStyle}" />
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.6" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

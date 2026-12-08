@@ -1,0 +1,49 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.TablePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf"
+             xmlns:services="clr-namespace:Vicoway.Wpf.Admin.Services">
+    <DockPanel>
+        <!-- 搜索栏 -->
+        <Border DockPanel.Dock="Top" Style="{StaticResource AdminCardStyle}" Padding="18,16,18,6" Margin="0,0,0,20">
+            <WrapPanel x:Name="Toolbar">
+                <TextBlock Text="名称 / 城市" Style="{StaticResource AdminLabelStyle}" Margin="0,0,10,10" />
+                <co:VInput x:Name="KeywordInput" Width="200" Placeholder="关键字" Clearable="True"
+                           Margin="0,0,18,10" />
+                <TextBlock Text="状态" Style="{StaticResource AdminLabelStyle}" Margin="0,0,10,10" />
+                <co:VSelect x:Name="StatusSelect" Width="140" SelectedIndex="0" Margin="0,0,18,10">
+                    <co:VSelectItem Label="全部状态" Value="{x:Static services:MockData.AnyStatus}" />
+                    <co:VSelectItem Label="已发布" Value="已发布" />
+                    <co:VSelectItem Label="待审核" Value="待审核" />
+                    <co:VSelectItem Label="草稿" Value="草稿" />
+                    <co:VSelectItem Label="已下架" Value="已下架" />
+                </co:VSelect>
+                <co:VButton Content="搜索" Type="Primary" Click="Search_Click" Margin="0,0,10,10" />
+                <co:VButton Content="重置" Click="Reset_Click" Margin="0,0,10,10" />
+                <co:VButton Content="新增" Type="Success" Click="Add_Click" Margin="0,0,0,10" />
+            </WrapPanel>
+        </Border>
+
+        <!-- 表格 + 分页 -->
+        <Border Style="{StaticResource AdminCardStyle}" Padding="0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="订单列表" Style="{StaticResource AdminPanelTitleStyle}" Margin="20,20,0,0" />
+                <co:VTable x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" CanUserResizeColumns="False"
+                           RowHeight="44" ColumnHeaderHeight="44" BorderThickness="0"
+                           ShowSelectionColumn="True" ShowExpandColumn="True"
+                           ShowPagination="True" PageSize="10" TotalCount="0"
+                           PaginationChanged="Grid_PaginationChanged">
+                    <co:VTable.Columns>
+                        <co:VTableColumn Header="编号" Binding="{Binding Id}" Width="70" />
+                        <co:VTableColumn Header="名称" Binding="{Binding Name}" Width="*" />
+                        <co:VTableColumn Header="城市" Binding="{Binding City}" Width="80" />
+                        <!-- 状态（标签）、启用（开关）、操作（链接按钮）三列放不下文字，由代码建成模板列 -->
+                        <co:VTableColumn Header="创建时间" Binding="{Binding CreatedAt, StringFormat=yyyy-MM-dd HH:mm}" Width="150" />
+                        <co:VTableColumn Header="金额" Binding="{Binding Amount, StringFormat=c}" Width="110" />
+                        <co:VTableColumn Header="负责人" Binding="{Binding Owner}" Width="90" />
+                    </co:VTable.Columns>
+                </co:VTable>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

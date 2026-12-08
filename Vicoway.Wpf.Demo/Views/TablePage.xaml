@@ -1,0 +1,377 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.TablePage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <views:ExamplePage.Resources>
+        <Style x:Key="DemoTableHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource VicowayTextBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="18,0" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DemoAmountHeaderStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource DemoTableHeaderStyle}">
+            <Setter Property="Background" Value="{DynamicResource VicowayWarningLightBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VicowayWarningBrush}" />
+        </Style>
+
+        <Style x:Key="DemoColumnStyle" TargetType="DataGridCell">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="18,0" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DemoAmountCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource DemoColumnStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource VicowayWarningBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="DemoStatusCellStyle" TargetType="DataGridCell" BasedOn="{StaticResource DemoColumnStyle}">
+            <Setter Property="Foreground" Value="{DynamicResource VicowaySuccessBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="FixedTableHeaderStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="SeparatorBrush" Value="Transparent" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                                <Path x:Name="SortArrow" Grid.Column="1" Data="M 0,4 L 4,0 L 8,4 Z"
+                                      Width="8" Height="5" Fill="{DynamicResource VicowaySecondaryTextBrush}" Margin="0,0,10,0"
+                                      VerticalAlignment="Center" Visibility="Collapsed"
+                                      RenderTransformOrigin="0.5,0.5">
+                                    <Path.RenderTransform>
+                                        <ScaleTransform ScaleY="1" />
+                                    </Path.RenderTransform>
+                                </Path>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HeaderBorder" Property="Background" Value="{DynamicResource VicowayBorderLighterBrush}" />
+                            </Trigger>
+                            <Trigger Property="SortDirection" Value="Ascending">
+                                <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="SortDirection" Value="Descending">
+                                <Setter TargetName="SortArrow" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="SortArrow" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleY="-1" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FixedAmountTextStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="TextAlignment" Value="Right" />
+        </Style>
+
+        <Style x:Key="FixedActionItemStyle" TargetType="ListBoxItem">
+            <Setter Property="Height" Value="48" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="RowBorder" Background="{DynamicResource VicowaySurfaceBrush}"
+                                BorderBrush="{DynamicResource VicowayBorderLighterBrush}" BorderThickness="0,0,0,1">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="RowBorder" Property="Background" Value="{DynamicResource VicowayPrimaryLightBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <x:Array x:Key="DemoCityFilters" Type="co:VTableFilterOption">
+            <co:VTableFilterOption Text="北京" Value="北京" />
+            <co:VTableFilterOption Text="上海" Value="上海" />
+            <co:VTableFilterOption Text="广州" Value="广州" />
+        </x:Array>
+        <x:Array x:Key="DemoStatusFilters" Type="co:VTableFilterOption">
+            <co:VTableFilterOption Text="待复核" Value="待复核" />
+            <co:VTableFilterOption Text="复核中" Value="复核中" />
+            <co:VTableFilterOption Text="已复核" Value="已复核" />
+        </x:Array>
+    </views:ExamplePage.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="Table 表格" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="Element 风格表格，支持全局表头/列样式，以及单列表头与单元格样式。" Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="基础表格" Style="{StaticResource SectionTitleStyle}" />
+                        <co:VTable x:Name="DemoTable" AutoGenerateColumns="False" IsReadOnly="True"
+                                  CanUserSortColumns="False" MaxHeight="360">
+                            <co:VTable.Columns>
+                                <DataGridTextColumn Header="波次号" Binding="{Binding OrderId}" Width="150" />
+                                <DataGridTextColumn Header="城市" Binding="{Binding City}" Width="130" />
+                                <DataGridTextColumn Header="金额" Binding="{Binding Amount, StringFormat=N2}" Width="130" />
+                                <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="*" MinWidth="120" />
+                            </co:VTable.Columns>
+                        </co:VTable>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="自定义表头与列样式" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="HeaderStyle / ColumnStyle 设置全局样式，VTableColumn 可覆盖单列。" FontSize="13"
+                                   Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,0,0,14" />
+                        <co:VTable x:Name="StyledTable" ItemsSource="{Binding ItemsSource, ElementName=DemoTable}"
+                                  HeaderStyle="{StaticResource DemoTableHeaderStyle}"
+                                  ColumnStyle="{StaticResource DemoColumnStyle}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" CanUserSortColumns="False"
+                                  MaxHeight="360">
+                            <co:VTable.Columns>
+                                <co:VTableColumn Header="波次号" Binding="{Binding OrderId}" Width="150" />
+                                <co:VTableColumn Header="城市" Binding="{Binding City}" Width="130" />
+                                <co:VTableColumn Header="金额" Binding="{Binding Amount, StringFormat=N2}" Width="140"
+                                                HeaderStyle="{StaticResource DemoAmountHeaderStyle}"
+                                                CellStyle="{StaticResource DemoAmountCellStyle}" />
+                                <co:VTableColumn Header="状态" Binding="{Binding Status}" Width="*" MinWidth="120"
+                                                CellStyle="{StaticResource DemoStatusCellStyle}" />
+                            </co:VTable.Columns>
+                        </co:VTable>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="功能联动" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="多选/全选、排序、表头筛选、展开行和分页由同一份数据联动，横向滚动时左侧列保持固定。"
+                                   FontSize="13" Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,0,0,14" />
+                        <WrapPanel Margin="0,0,0,14">
+                            <co:VButton Content="模拟加载" Type="Primary" Size="Small" Click="Reload_Click"
+                                       Margin="0,0,10,8" />
+                            <co:VButton Content="清空筛选" Size="Small" Click="ClearFilters_Click"
+                                       Margin="0,0,10,8" />
+                            <TextBlock x:Name="SelectedCountText" Text="已选择 0 项" FontSize="13"
+                                       Foreground="{DynamicResource VicowayPrimaryBrush}" VerticalAlignment="Center" />
+                        </WrapPanel>
+                        <co:VTable x:Name="AdvancedTable" AutoGenerateColumns="False" IsReadOnly="True"
+                                  ShowSelectionColumn="True" ShowExpandColumn="True" ShowPagination="True"
+                                  FrozenColumnCount="3" PageSize="5" MaxHeight="360"
+                                  ToolTip="宿主托管分页：监听 PaginationChanged 后更新 ItemsSource 和 TotalCount"
+                                  Sorting="AdvancedTable_Sorting" SelectionChanged="AdvancedTable_SelectionChanged"
+                                  PaginationChanged="AdvancedTable_PaginationChanged" FilterChanged="AdvancedTable_FilterChanged">
+                            <co:VTable.RowDetailsTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource VicowaySubtleFillBrush}" Padding="20,14">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding OrderId}" Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,0,28,0" />
+                                            <TextBlock Text="{Binding City}" Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,0,28,0" />
+                                            <TextBlock Text="{Binding Amount, StringFormat=金额：N2}" Foreground="{DynamicResource VicowayWarningBrush}" Margin="0,0,28,0" />
+                                            <TextBlock Text="{Binding Status}" Foreground="{DynamicResource VicowaySuccessBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </co:VTable.RowDetailsTemplate>
+                            <co:VTable.Columns>
+                                <co:VTableColumn Header="波次号" Binding="{Binding OrderId}" SortMemberPath="OrderId" Width="180" />
+                                <co:VTableColumn Header="城市" Binding="{Binding City}" SortMemberPath="City" Width="140"
+                                                Filters="{StaticResource DemoCityFilters}" />
+                                <co:VTableColumn Header="金额" Binding="{Binding Amount, StringFormat=N2}" SortMemberPath="Amount" Width="150" />
+                                <co:VTableColumn Header="状态" Binding="{Binding Status}" SortMemberPath="Status" Width="130"
+                                                Filters="{StaticResource DemoStatusFilters}" />
+                                <co:VTableColumn Header="备注" Binding="{Binding Remark}" SortMemberPath="Remark" Width="200" />
+                                <co:VTableColumn Header="创建时间" Binding="{Binding CreatedAt, StringFormat=yyyy-MM-dd HH:mm}"
+                                                SortMemberPath="CreatedAt" Width="190" />
+                                <co:VTableColumn Header="负责人" Binding="{Binding Owner}" SortMemberPath="Owner" Width="140" />
+                            </co:VTable.Columns>
+                        </co:VTable>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,16,0,0">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="右侧固定操作列" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="无选择列，金额可调小数位并右对齐，表头居中且纵向固定；横向滚动时查看/删除两列保持贴右。"
+                                   FontSize="13" Foreground="{DynamicResource VicowayRegularTextBrush}" Margin="0,0,0,14" />
+                        <WrapPanel Margin="0,0,0,14">
+                            <TextBlock Text="金额小数位" FontSize="13" Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                       VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <co:VSelect x:Name="AmountPrecisionSelector" Width="110" SelectedIndex="2"
+                                       SelectionChanged="AmountPrecisionSelector_SelectionChanged">
+                                <co:VSelectItem Value="0" Label="0 位" />
+                                <co:VSelectItem Value="1" Label="1 位" />
+                                <co:VSelectItem Value="2" Label="2 位" />
+                                <co:VSelectItem Value="3" Label="3 位" />
+                            </co:VSelect>
+                            <TextBlock x:Name="FixedActionStatusText" FontSize="13"
+                                       Foreground="{DynamicResource VicowayPrimaryBrush}" VerticalAlignment="Center"
+                                       Margin="12,0,0,0" />
+                        </WrapPanel>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="160" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <co:VTable x:Name="FixedActionTable" AutoGenerateColumns="False" IsReadOnly="True"
+                                      CanUserReorderColumns="False" HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Hidden" RowHeight="48" ColumnHeaderHeight="44"
+                                      BorderThickness="1,0,0,1"
+                                      HeaderStyle="{StaticResource FixedTableHeaderStyle}" MaxHeight="360">
+                                <co:VTable.Columns>
+                                    <co:VTableColumn Header="波次号" Binding="{Binding OrderId}" SortMemberPath="OrderId" Width="150" />
+                                    <co:VTableColumn Header="城市" Binding="{Binding City}" SortMemberPath="City" Width="120" />
+                                    <co:VTableColumn x:Name="FixedAmountColumn" Header="金额" Binding="{Binding Amount, StringFormat=N2}"
+                                                    SortMemberPath="Amount" SortDirection="Ascending" Width="140"
+                                                    ElementStyle="{StaticResource FixedAmountTextStyle}" />
+                                    <co:VTableColumn Header="状态" Binding="{Binding Status}" SortMemberPath="Status" Width="130" />
+                                    <co:VTableColumn Header="备注" Binding="{Binding Remark}" SortMemberPath="Remark" Width="180" />
+                                    <co:VTableColumn Header="创建时间" Binding="{Binding CreatedAt, StringFormat=yyyy-MM-dd HH:mm}"
+                                                    SortMemberPath="CreatedAt" Width="170" />
+                                    <co:VTableColumn Header="负责人" Binding="{Binding Owner}" SortMemberPath="Owner" Width="110" />
+                                </co:VTable.Columns>
+                            </co:VTable>
+                            <Border Grid.Column="1" Background="{DynamicResource VicowaySurfaceBrush}"
+                                    BorderBrush="{DynamicResource VicowayBorderLighterBrush}" BorderThickness="1,0,0,0"
+                                    Height="{Binding ActualHeight, ElementName=FixedActionTable}" ClipToBounds="True">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="44" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0" Background="{DynamicResource VicowayFillBrush}"
+                                            BorderBrush="{DynamicResource VicowayBorderLightBrush}" BorderThickness="0,0,0,1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="80" />
+                                                <ColumnDefinition Width="80" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="查看" FontFamily="Microsoft YaHei UI, 微软雅黑" FontSize="14"
+                                                       FontWeight="SemiBold" Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <TextBlock Grid.Column="1" Text="删除" FontFamily="Microsoft YaHei UI, 微软雅黑" FontSize="14"
+                                                       FontWeight="SemiBold" Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Grid>
+                                    </Border>
+                                    <ListBox x:Name="FixedActionRows" Grid.Row="1"
+                                             ItemsSource="{Binding Items, ElementName=FixedActionTable}"
+                                             ItemContainerStyle="{StaticResource FixedActionItemStyle}"
+                                             SelectionMode="Single" ScrollViewer.CanContentScroll="False"
+                                             ScrollViewer.VerticalScrollBarVisibility="Hidden"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                             Background="{DynamicResource VicowaySurfaceBrush}" BorderThickness="0"
+                                             Padding="0" HorizontalContentAlignment="Stretch"
+                                             co:VScrollLink.Master="{Binding ElementName=FixedActionTable}">
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Width="160" Height="48">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="80" />
+                                                        <ColumnDefinition Width="80" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <co:VButton Content="查看" Type="Link" Size="Small" Tag="{Binding}"
+                                                               Padding="8,0" Height="28" HorizontalAlignment="Center"
+                                                               Click="FixedTableView_Click" />
+                                                    <co:VButton Grid.Column="1" Content="删除" Type="Link" LinkColor="Danger"
+                                                               Size="Small" Tag="{Binding}" Padding="8,0" Height="28"
+                                                               HorizontalAlignment="Center" Click="FixedTableDelete_Click" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                    <!-- 与表格底部的横向滚动条对齐：全局滚动条高 12px -->
+                                    <Border Grid.Row="2" Height="12"
+                                            Background="{DynamicResource VicowaySurfaceBrush}" />
+                                </Grid>
+                            </Border>
+                            <!-- 最外侧滚动条驱动表格；操作列通过 VScrollLink.Master 跟着表格滚。
+                                 没有可滚动内容时自动隐藏 -->
+                            <ScrollBar x:Name="FixedTableVerticalScrollBar" Grid.Column="2" Orientation="Vertical"
+                                       Height="{Binding ActualHeight, ElementName=FixedActionTable}"
+                                       co:VScrollLink.DriverSource="{Binding ElementName=FixedActionTable}" />
+                        </Grid>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码" Tag="右侧固定操作列"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

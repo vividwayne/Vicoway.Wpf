@@ -1,0 +1,224 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style TargetType="controls:VSteps">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VSteps">
+                    <ItemsPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Direction" Value="Vertical">
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <!-- 简洁风格下 direction 失效，强制横向（放后面以覆盖上面的竖式设置） -->
+            <Trigger Property="Simple" Value="True">
+                <Setter Property="ItemsPanel">
+                    <Setter.Value>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="controls:VStep">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VStep">
+                    <Grid TextElement.Foreground="{TemplateBinding Foreground}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <!-- 连接线（横向由圆圈右侧延伸，竖式由圆圈下方延伸） -->
+                        <Border x:Name="Line" Grid.Row="0" Grid.Column="1"
+                                Height="2" Margin="8,0,8,0" VerticalAlignment="Center"
+                                Background="{DynamicResource VicowayBorderLightBrush}" />
+
+                        <!-- 序号 / 对勾 / 叉 / 自定义图标 -->
+                        <Border x:Name="Circle" Grid.Row="0" Grid.Column="0"
+                                Width="28" Height="28" CornerRadius="14" BorderThickness="1"
+                                HorizontalAlignment="Left" VerticalAlignment="Center"
+                                Background="{DynamicResource VicowaySurfaceBrush}"
+                                BorderBrush="{DynamicResource VicowayBorderBrush}">
+                            <Grid>
+                                <TextBlock x:Name="IndexText"
+                                           Text="{Binding DisplayIndex, RelativeSource={RelativeSource TemplatedParent}}"
+                                           FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                                <Path x:Name="CheckMark" Visibility="Collapsed"
+                                      Width="10" Height="7" Stretch="Uniform"
+                                      Data="M 0,3.5 L 3.5,7 L 10,0" StrokeThickness="1.8"
+                                      Stroke="{DynamicResource VicowaySuccessBrush}"
+                                      StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Path x:Name="CrossMark" Visibility="Collapsed"
+                                      Width="8" Height="8" Stretch="Uniform"
+                                      Data="M 0,0 L 8,8 M 8,0 L 0,8" StrokeThickness="1.8"
+                                      Stroke="{DynamicResource VicowayDangerBrush}"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Path x:Name="IconPath" Visibility="Collapsed"
+                                      Width="14" Height="14" Stretch="Uniform"
+                                      Data="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="{DynamicResource VicowaySecondaryTextBrush}"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+
+                        <TextBlock x:Name="TitleText" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Title, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Margin="0,10,8,0" HorizontalAlignment="Left"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <TextBlock x:Name="DescText" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"
+                                   Text="{Binding Description, RelativeSource={RelativeSource TemplatedParent}}"
+                                   Margin="0,4,8,0" HorizontalAlignment="Left" TextWrapping="Wrap"
+                                   FontSize="12" Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <!-- 无描述时收紧高度 -->
+                        <Trigger Property="Description" Value="">
+                            <Setter TargetName="DescText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+
+                        <!-- 竖式：圆圈在上，标题与描述在右侧，连接线在圆圈正下方 -->
+                        <Trigger Property="Direction" Value="Vertical">
+                            <Setter TargetName="Line" Property="Grid.Row" Value="1" />
+                            <Setter TargetName="Line" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="Line" Property="Width" Value="2" />
+                            <Setter TargetName="Line" Property="Height" Value="Auto" />
+                            <Setter TargetName="Line" Property="Margin" Value="0" />
+                            <Setter TargetName="Line" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="Line" Property="VerticalAlignment" Value="Stretch" />
+                            <Setter TargetName="Circle" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="TitleText" Property="Grid.Row" Value="0" />
+                            <Setter TargetName="TitleText" Property="Grid.Column" Value="1" />
+                            <Setter TargetName="TitleText" Property="Grid.ColumnSpan" Value="1" />
+                            <Setter TargetName="TitleText" Property="Margin" Value="12,4,8,0" />
+                            <Setter TargetName="TitleText" Property="VerticalAlignment" Value="Center" />
+                            <Setter TargetName="DescText" Property="Grid.Row" Value="1" />
+                            <Setter TargetName="DescText" Property="Grid.Column" Value="1" />
+                            <Setter TargetName="DescText" Property="Grid.ColumnSpan" Value="1" />
+                            <Setter TargetName="DescText" Property="Margin" Value="12,4,8,0" />
+                        </Trigger>
+
+                        <!-- 居中：圆圈与文字在整条宽度内居中 -->
+                        <Trigger Property="AlignCenter" Value="True">
+                            <Setter TargetName="Circle" Property="Grid.ColumnSpan" Value="3" />
+                            <Setter TargetName="Circle" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="Line" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="Line" Property="Grid.ColumnSpan" Value="3" />
+                            <Setter TargetName="TitleText" Property="Grid.ColumnSpan" Value="3" />
+                            <Setter TargetName="TitleText" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="TitleText" Property="TextAlignment" Value="Center" />
+                            <Setter TargetName="DescText" Property="Grid.ColumnSpan" Value="3" />
+                            <Setter TargetName="DescText" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="DescText" Property="TextAlignment" Value="Center" />
+                        </Trigger>
+
+                        <!-- 简洁风格：单行，序号在左标题在右，末尾短线分隔 -->
+                        <Trigger Property="Simple" Value="True">
+                            <Setter TargetName="Circle" Property="Width" Value="24" />
+                            <Setter TargetName="Circle" Property="Height" Value="24" />
+                            <Setter TargetName="Circle" Property="CornerRadius" Value="12" />
+                            <Setter TargetName="Circle" Property="Grid.ColumnSpan" Value="1" />
+                            <Setter TargetName="Circle" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="Circle" Property="VerticalAlignment" Value="Center" />
+                            <Setter TargetName="Line" Property="Grid.Row" Value="0" />
+                            <Setter TargetName="Line" Property="Grid.Column" Value="2" />
+                            <Setter TargetName="Line" Property="Grid.ColumnSpan" Value="1" />
+                            <Setter TargetName="Line" Property="Width" Value="20" />
+                            <Setter TargetName="Line" Property="Height" Value="2" />
+                            <Setter TargetName="Line" Property="Margin" Value="6,0,6,0" />
+                            <Setter TargetName="Line" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="Line" Property="VerticalAlignment" Value="Center" />
+                            <Setter TargetName="TitleText" Property="Grid.Row" Value="0" />
+                            <Setter TargetName="TitleText" Property="Grid.Column" Value="1" />
+                            <Setter TargetName="TitleText" Property="Grid.ColumnSpan" Value="1" />
+                            <Setter TargetName="TitleText" Property="Margin" Value="8,0,0,0" />
+                            <Setter TargetName="TitleText" Property="HorizontalAlignment" Value="Left" />
+                            <Setter TargetName="TitleText" Property="VerticalAlignment" Value="Center" />
+                            <Setter TargetName="DescText" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+
+                        <!-- 状态配色 -->
+                        <Trigger Property="EffectiveStatus" Value="Process">
+                            <Setter TargetName="Circle" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="IndexText" Property="Foreground" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+                            <Setter TargetName="IconPath" Property="Fill" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+                            <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource VicowayTextBrush}" />
+                            <Setter TargetName="TitleText" Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="EffectiveStatus" Value="Finish">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="IndexText" Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="Line" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="EffectiveStatus" Value="Success">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowaySuccessBrush}" />
+                            <Setter TargetName="IndexText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Line" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="EffectiveStatus" Value="Error">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayDangerBrush}" />
+                            <Setter TargetName="IndexText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="CrossMark" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource VicowayDangerBrush}" />
+                        </Trigger>
+                        <Trigger Property="EffectiveStatus" Value="Wait">
+                            <Setter TargetName="TitleText" Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+                        </Trigger>
+
+                        <!-- 自定义图标优先于序号及状态标记 -->
+                        <Trigger Property="HasIcon" Value="True">
+                            <Setter TargetName="IndexText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="IconPath" Property="Visibility" Value="Visible" />
+                        </Trigger>
+
+                        <!-- 末位不画连接线 -->
+                        <Trigger Property="IsLast" Value="True">
+                            <Setter TargetName="Line" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

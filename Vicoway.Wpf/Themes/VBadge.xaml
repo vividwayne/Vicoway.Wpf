@@ -1,0 +1,59 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls"
+                    xmlns:enums="clr-namespace:Vicoway.Wpf.Enums">
+    <Style TargetType="controls:VBadge">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VBadge">
+                    <Grid>
+                        <ContentPresenter x:Name="PART_Content"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          ContentStringFormat="{TemplateBinding ContentStringFormat}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <Border x:Name="PART_Badge" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                MinWidth="18" Height="18" CornerRadius="9"
+                                Padding="6,0" Background="{DynamicResource VicowayDangerBrush}"
+                                Visibility="Collapsed">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="PART_Offset" />
+                            </Border.RenderTransform>
+                            <TextBlock x:Name="PART_Text" FontFamily="Microsoft YaHei UI, 微软雅黑" FontSize="12"
+                                       Foreground="{DynamicResource VicowayOnPrimaryBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDot" Value="True">
+                            <Setter TargetName="PART_Text" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_Badge" Property="Width" Value="8" />
+                            <Setter TargetName="PART_Badge" Property="Height" Value="8" />
+                            <Setter TargetName="PART_Badge" Property="MinWidth" Value="0" />
+                            <Setter TargetName="PART_Badge" Property="Padding" Value="0" />
+                            <Setter TargetName="PART_Badge" Property="CornerRadius" Value="4" />
+                        </Trigger>
+                        <Trigger Property="Type" Value="{x:Static enums:VBadgeType.Primary}">
+                            <Setter TargetName="PART_Badge" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="Type" Value="{x:Static enums:VBadgeType.Success}">
+                            <Setter TargetName="PART_Badge" Property="Background" Value="{DynamicResource VicowaySuccessBrush}" />
+                        </Trigger>
+                        <Trigger Property="Type" Value="{x:Static enums:VBadgeType.Warning}">
+                            <Setter TargetName="PART_Badge" Property="Background" Value="{DynamicResource VicowayWarningBrush}" />
+                        </Trigger>
+                        <Trigger Property="Type" Value="{x:Static enums:VBadgeType.Info}">
+                            <Setter TargetName="PART_Badge" Property="Background" Value="{DynamicResource VicowayInfoBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

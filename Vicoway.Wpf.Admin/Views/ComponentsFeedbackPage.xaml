@@ -1,0 +1,43 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.ComponentsFeedbackPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="反馈组件" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}"
+                       Margin="0,0,0,18" />
+
+            <Border Style="{StaticResource AdminCardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="消息提示 Message" Style="{StaticResource AdminPanelTitleStyle}" />
+                    <WrapPanel>
+                        <co:VButton Content="成功" Type="Success" Click="Success_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="警告" Type="Warning" Click="Warning_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="错误" Type="Danger" Click="Error_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="信息" Click="Info_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource AdminCardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="通知 Notification" Style="{StaticResource AdminPanelTitleStyle}" />
+                    <WrapPanel>
+                        <co:VButton Content="右上角通知" Type="Primary" Click="Notify_Click" Margin="0,0,10,0" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource AdminCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="对话框 Dialog / MessageBox" Style="{StaticResource AdminPanelTitleStyle}" />
+                    <WrapPanel>
+                        <co:VButton Content="打开对话框" Type="Primary" Click="Dialog_Click" Margin="0,0,10,0" />
+                        <co:VButton Content="确认框" Click="Confirm_Click" Margin="0,0,10,0" />
+                        <co:VButton Content="输入框" Click="Prompt_Click" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

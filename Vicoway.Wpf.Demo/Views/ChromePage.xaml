@@ -1,0 +1,90 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.ChromePage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="自定义窗口标题栏" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="无边框窗口 + 最小化 / 最大化·还原 / 关闭。基于 WindowChrome，最大化时不会盖住任务栏。"
+                           Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="示例窗口" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="点下面的按钮打开一个真实的无边框窗口，可以拖动标题栏、双击最大化、点右上角三个按钮。"
+                                   FontSize="13" Margin="0,0,0,12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <co:VButton Content="打开示例窗口" Type="Primary" HorizontalAlignment="Left"
+                                    Click="OpenSample_Click" />
+                    </StackPanel>
+                    <Button Tag="示例窗口" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <!-- 运行中切换整个 Demo 主窗口的标题栏，看两种效果 -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="标题栏切换" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="选「系统标题栏」，这个 Demo 的主窗口立刻变回 Windows 原生的样子；选「自定义标题栏」变回自绘的。"
+                                   FontSize="13" Margin="0,0,0,12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <co:VRadioGroup x:Name="CaptionModeGroup" Orientation="Horizontal">
+                            <co:VRadioButton Content="自定义标题栏" Value="Custom" Margin="0,0,20,0" Checked="CaptionMode_Changed" />
+                            <co:VRadioButton Content="系统标题栏" Value="System" Checked="CaptionMode_Changed" />
+                        </co:VRadioGroup>
+                    </StackPanel>
+                    <Button Tag="标题栏切换" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="WindowChrome 配置" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="CaptionHeight 设为 0，整窗都不算系统标题栏，拖动和双击要自己实现；ResizeBorderThickness 保留边缘缩放。"
+                                   FontSize="13" Margin="0,0,0,12" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <TextBlock Text="注意：不要用裸 WindowStyle=&quot;None&quot;，那样最大化会盖住任务栏。"
+                                   FontSize="13" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowayWarningBrush}" />
+                    </StackPanel>
+                    <Button Tag="WindowChrome 配置" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="标题栏按钮" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="三个普通 Button，必须设 WindowChrome.IsHitTestVisibleInChrome=&quot;True&quot; 才点得到；图标 Stroke 绑定到按钮 Foreground，悬停变色时图标自动跟着变。"
+                                   FontSize="13" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                    </StackPanel>
+                    <Button Tag="标题栏按钮" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="窗口行为" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="拖动标题栏移动窗口、双击切换最大化、最大化后把图标换成「还原」样式，全部是几十行代码。"
+                                   FontSize="13" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                    </StackPanel>
+                    <Button Tag="窗口行为" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

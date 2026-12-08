@@ -1,0 +1,78 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.CardPage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="Card 卡片" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="用于承载标题、说明和正文内容，支持自定义 Header、BodyPadding 与阴影开关 Shadow。" Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="基础卡片" Style="{StaticResource SectionTitleStyle}" />
+                        <co:VCard Header="仓库信息" Width="520" HorizontalAlignment="Left">
+                            <StackPanel>
+                                <TextBlock Text="Yaoud 自动化复核中心" FontSize="16" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource VicowayTextBrush}" Margin="0,0,0,8" />
+                                <TextBlock Text="支持波次、拣货箱和复核任务的基础信息展示。"
+                                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </co:VCard>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="无标题卡片" Style="{StaticResource SectionTitleStyle}" />
+                        <co:VCard Width="520" HorizontalAlignment="Left" BodyPadding="24">
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="44" Height="44" Background="{DynamicResource VicowayPrimaryLightBrush}" CornerRadius="8">
+                                    <TextBlock Text="WPF" Foreground="{DynamicResource VicowayPrimaryBrush}" FontWeight="SemiBold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="纯手写组件" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}" />
+                                    <TextBlock Text="无第三方 UI 依赖" FontSize="13" Foreground="{DynamicResource VicowaySecondaryTextBrush}" Margin="0,4,0,0" />
+                                </StackPanel>
+                            </StackPanel>
+                        </co:VCard>
+                    </StackPanel>
+                    <Button Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="阴影" Style="{StaticResource SectionTitleStyle}" />
+                        <TextBlock Text="Shadow 对应 Element 的 shadow 属性：Always 始终显示（默认），Hover 鼠标移上去才显示，Never 不显示。把鼠标放到中间那张上试试。"
+                                   FontSize="13" Margin="0,0,0,14" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        <UniformGrid Columns="3" Margin="0,0,-12,0">
+                            <co:VCard Header="Shadow=&quot;Always&quot;" Margin="0,0,12,0" Shadow="Always">
+                                <TextBlock Text="始终显示阴影" Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                            </co:VCard>
+                            <co:VCard Header="Shadow=&quot;Hover&quot;" Margin="0,0,12,0" Shadow="Hover">
+                                <TextBlock Text="悬停时才有阴影" Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                            </co:VCard>
+                            <co:VCard Header="Shadow=&quot;Never&quot;" Margin="0,0,12,0" Shadow="Never">
+                                <TextBlock Text="没有阴影，文字更清晰" Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                            </co:VCard>
+                        </UniformGrid>
+                    </StackPanel>
+                    <Button Tag="阴影" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

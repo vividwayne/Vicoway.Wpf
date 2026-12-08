@@ -1,0 +1,97 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls"
+                    xmlns:enums="clr-namespace:Vicoway.Wpf.Enums">
+    <Style TargetType="controls:VTag">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Padding" Value="9,0" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource VicowayPrimaryLightBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VTag">
+                    <Border x:Name="Bd" CornerRadius="4" UseLayoutRounding="True"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}" />
+                            <Button x:Name="PART_CloseButton" Width="16" Height="16"
+                                    Margin="0,0,4,0" Background="Transparent" BorderThickness="0"
+                                    Padding="0" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                    Visibility="Collapsed">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="CloseBd" CornerRadius="8" Background="Transparent">
+                                            <Path Data="M 5,5 L 11,11 M 11,5 L 5,11"
+                                                  Width="9" Height="9" Stretch="Uniform"
+                                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.2"
+                                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="CloseBd" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                                                <Setter Property="Foreground" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Closable" Value="True">
+                            <Setter TargetName="PART_CloseButton" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.5" />
+                            <Setter TargetName="PART_CloseButton" Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Type, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VTagType.Success}">
+                <Setter Property="Foreground" Value="{DynamicResource VicowaySuccessBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowaySuccessLightBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowaySuccessBorderBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Type, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VTagType.Warning}">
+                <Setter Property="Foreground" Value="{DynamicResource VicowayWarningBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowayWarningLightBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowayWarningBorderBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Type, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VTagType.Danger}">
+                <Setter Property="Foreground" Value="{DynamicResource VicowayDangerBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowayDangerLightBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowayDangerBorderBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Type, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VTagType.Info}">
+                <Setter Property="Foreground" Value="{DynamicResource VicowayInfoBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowayInfoLightBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowayInfoBorderBrush}" />
+            </DataTrigger>
+
+            <DataTrigger Binding="{Binding Size, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VSize.Small}">
+                <Setter Property="Height" Value="22" />
+                <Setter Property="Padding" Value="7,0" />
+                <Setter Property="FontSize" Value="11" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Size, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VSize.Large}">
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Padding" Value="11,0" />
+                <Setter Property="FontSize" Value="14" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

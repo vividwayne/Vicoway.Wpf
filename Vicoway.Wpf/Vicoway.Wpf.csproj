@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- net6 已停止支持；库多目标，消费方可以按自己的运行时选 net8，net6 目标保持兼容 -->
+    <TargetFrameworks>net6.0-windows;net8.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Vicoway.Wpf</RootNamespace>
+    <AssemblyName>Vicoway.Wpf</AssemblyName>
+    <Version>1.0.0</Version>
+    <Description>Element UI 风格的 WPF 控件库（按钮、输入、选择、表格、日期时间、弹窗、消息通知等），自带浅色/深色/高对比度三套主题。</Description>
+  </PropertyGroup>
+
+</Project>

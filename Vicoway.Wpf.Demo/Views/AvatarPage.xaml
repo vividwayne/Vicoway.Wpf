@@ -1,0 +1,95 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.AvatarPage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <views:ExamplePage.Resources>
+        <DrawingImage x:Key="DemoAvatarImage">
+            <DrawingImage.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="#5B8FF9">
+                        <GeometryDrawing.Geometry>
+                            <RectangleGeometry Rect="0,0,80,80" />
+                        </GeometryDrawing.Geometry>
+                    </GeometryDrawing>
+                    <GeometryDrawing Brush="#FFFFFF" Geometry="M 40,16 A 13,13 0 1 1 40,42 A 13,13 0 1 1 40,16 Z" />
+                    <GeometryDrawing Brush="#FFFFFF" Geometry="M 14,78 C 14,56 26,48 40,48 C 54,48 66,56 66,78 Z" />
+                </DrawingGroup>
+            </DrawingImage.Drawing>
+        </DrawingImage>
+    </views:ExamplePage.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="Avatar 头像" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="用图片、图标或文字表示用户，支持圆形/方形与三种尺寸。" Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="基本用法" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel VerticalAlignment="Center">
+                            <co:VAvatar x:Name="ImageAvatar" Source="{StaticResource DemoAvatarImage}" Margin="0,0,24,0" />
+                            <co:VAvatar Margin="0,0,24,0">
+                                <co:VAvatar.Icon>
+                                    <Path Data="M 12,10 A 4,4 0 1 1 12,2 A 4,4 0 1 1 12,10 Z M 4,20 C 4,15.6 8,13 12,13 C 16,13 20,15.6 20,20 Z"
+                                          Fill="{DynamicResource VicowayOnPrimaryBrush}"
+                                          Width="24" Height="24" Stretch="Uniform" />
+                                </co:VAvatar.Icon>
+                            </co:VAvatar>
+                            <co:VAvatar x:Name="TextAvatar" Content="USER" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="基本用法" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="形状" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel VerticalAlignment="Center">
+                            <co:VAvatar Source="{StaticResource DemoAvatarImage}" Margin="0,0,20,0" />
+                            <co:VAvatar x:Name="SquareAvatar" Shape="Square" Source="{StaticResource DemoAvatarImage}" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="形状" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="尺寸" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel VerticalAlignment="Center">
+                            <co:VAvatar x:Name="LargeAvatar" Size="Large" Source="{StaticResource DemoAvatarImage}" Margin="0,0,24,0" />
+                            <co:VAvatar Source="{StaticResource DemoAvatarImage}" Margin="0,0,24,0" />
+                            <co:VAvatar x:Name="SmallAvatar" Size="Small" Source="{StaticResource DemoAvatarImage}" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="尺寸" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <Grid>
+                    <StackPanel Margin="0,0,48,0">
+                        <TextBlock Text="图片加载失败" Style="{StaticResource SectionTitleStyle}" />
+                        <WrapPanel VerticalAlignment="Center">
+                            <co:VAvatar x:Name="ErrorAvatar" Content="U" Margin="0,0,14,0"
+                                        ImageFailed="ErrorAvatar_ImageFailed" />
+                            <TextBlock x:Name="ErrorText" Text="等待图片加载…" VerticalAlignment="Center"
+                                       FontSize="13" Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                        </WrapPanel>
+                    </StackPanel>
+                    <Button Tag="加载失败" Style="{StaticResource SourceCodeButtonStyle}" ToolTip="查看源码"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Click="ShowSource_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <!-- 卡片阴影。放在资源里由触发器按需套用：Shadow=Never 的卡片不挂 Effect，
+         文字能保持 ClearType 亚像素渲染，也省一层阴影合成 -->
+    <DropShadowEffect x:Key="VicowayCardShadowEffect" BlurRadius="8" ShadowDepth="1" Direction="270"
+                      Color="{DynamicResource VicowayShadowColor}" Opacity="0.06" />
+
+    <Style TargetType="controls:VCard">
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VCard">
+                    <Border x:Name="CardBorder" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8" TextElement.Foreground="{TemplateBinding Foreground}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Border x:Name="HeaderArea" BorderBrush="{DynamicResource VicowayBorderLighterBrush}" BorderThickness="0,0,0,1"
+                                    TextElement.FontWeight="SemiBold" TextElement.FontSize="15">
+                                <ContentPresenter Content="{TemplateBinding Header}" Margin="20,16,20,15"
+                                                  VerticalAlignment="Center" />
+                            </Border>
+                            <ContentPresenter Grid.Row="1" Content="{TemplateBinding Content}"
+                                              Margin="{TemplateBinding BodyPadding}" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Shadow" Value="Always">
+                            <Setter TargetName="CardBorder" Property="Effect" Value="{StaticResource VicowayCardShadowEffect}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Shadow" Value="Hover" />
+                                <Condition Property="IsMouseOver" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="CardBorder" Property="Effect" Value="{StaticResource VicowayCardShadowEffect}" />
+                        </MultiTrigger>
+                        <Trigger Property="Header" Value="{x:Null}">
+                            <Setter TargetName="HeaderArea" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

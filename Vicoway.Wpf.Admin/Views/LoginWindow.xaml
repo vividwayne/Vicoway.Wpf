@@ -1,0 +1,74 @@
+<Window x:Class="Vicoway.Wpf.Admin.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf"
+        xmlns:adminControls="clr-namespace:Vicoway.Wpf.Admin.Controls"
+        Title="登录 - Vicoway Admin" Width="1280" Height="860" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" ResizeMode="CanResize">
+    <!-- 登录页用系统也用无边框都可以，这里沿用无边框，但不需要标题栏按钮，所以直接用 Window + WindowChrome -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0"
+                      CornerRadius="0" UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid MouseLeftButtonDown="Root_MouseLeftButtonDown">
+        <Grid.Background>
+            <!-- vue-element-admin 的登录页是一张深色背景图，这里用渐变代替 -->
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#2B3A4A" Offset="0" />
+                <GradientStop Color="#1F2D3D" Offset="1" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <!-- 无边框窗口自己补一个关闭按钮，右上角 -->
+        <Button HorizontalAlignment="Right" VerticalAlignment="Top" Width="46" Height="36" Cursor="Hand"
+                Click="Close_Click" WindowChrome.IsHitTestVisibleInChrome="True">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="CloseBorder" Background="Transparent">
+                        <Path Data="M 1,1 L 9,9 M 9,1 L 1,9" Width="10" Height="10" StrokeThickness="1.4"
+                              Stroke="#BFCBD9" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="CloseBorder" Property="Background" Value="#F56C6C" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+
+        <Border Width="420" Padding="36,32" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Background="{DynamicResource VicowaySurfaceBrush}" CornerRadius="6">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="24" ShadowDepth="0" Opacity="0.25" />
+            </Border.Effect>
+
+            <StackPanel>
+                <TextBlock Text="Vicoway Admin" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource VicowayTextBrush}" />
+                <TextBlock Text="WPF 后台管理模板" FontSize="13" HorizontalAlignment="Center"
+                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" Margin="0,6,0,30" />
+
+                <co:VInput x:Name="UsernameInput" Placeholder="账号" Clearable="True" Height="40" FontSize="14" />
+                <co:VPasswordBox x:Name="PasswordInput" Placeholder="密码" Size="Large" Margin="0,18,0,0" Height="40" />
+
+                <!-- 滑块拼图验证码：拖到缺口上才算通过 -->
+                <Grid Margin="0,18,0,8">
+                    <TextBlock Text="安全验证" FontSize="13" Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                    <co:VButton Content="换一张" Type="Text" Size="Small" Padding="8,0" Height="22" FontSize="12"
+                                HorizontalAlignment="Right" Click="RefreshCaptcha_Click" />
+                </Grid>
+                <adminControls:SliderCaptcha x:Name="Captcha" HorizontalAlignment="Left" />
+
+                <co:VButton x:Name="LoginButton" Content="登录" Type="Primary" Height="42" FontSize="15"
+                            Click="Login_Click" Margin="0,18,0,0" />
+                <TextBlock Text="任意账号密码均可登录（演示）" FontSize="12" TextWrapping="Wrap"
+                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" Margin="0,16,0,0"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

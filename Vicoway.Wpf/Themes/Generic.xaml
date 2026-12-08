@@ -1,0 +1,33 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/DesignTokens.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VWindow.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VScrollBar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VInput.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VSelect.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VCheckBox.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VRadioButton.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VSwitch.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VProgressBar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VCard.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VPagination.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VTable.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VTag.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VBadge.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VAvatar.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VInputNumber.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VRate.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VDateTimePicker.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VTimePanel.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VUpload.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VSteps.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VCarousel.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VCollapse.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VDivider.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VToast.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VDialog.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VPopup.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

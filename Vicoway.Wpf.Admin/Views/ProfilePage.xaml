@@ -1,0 +1,39 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.ProfilePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf"
+             xmlns:charts="clr-namespace:Vicoway.Wpf.Admin.Charts">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="个人中心" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}"
+                       Margin="0,0,0,18" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="3*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- 左：个人信息 -->
+                <Border Style="{StaticResource AdminCardStyle}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <co:VAvatar x:Name="Avatar" Shape="Circle" Width="88" Height="88" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="NameText" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource VicowayTextBrush}" Margin="0,14,0,6" />
+                        <WrapPanel x:Name="TagPanel" HorizontalAlignment="Center" />
+                        <StackPanel x:Name="SkillPanel" Margin="0,20,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- 右：账户资料 -->
+                <Border Grid.Column="2" Style="{StaticResource AdminCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="账户资料" Style="{StaticResource AdminPanelTitleStyle}" />
+                        <StackPanel x:Name="InfoPanel" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,67 @@
+<UserControl x:Class="Vicoway.Wpf.Admin.Views.ComponentsBasicPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="基础组件" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource VicowayTextBrush}"
+                       Margin="0,0,0,18" />
+
+            <Border Style="{StaticResource AdminCardStyle}" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="按钮" Style="{StaticResource AdminPanelTitleStyle}" />
+                    <WrapPanel>
+                        <co:VButton Content="主要按钮" Type="Primary" Margin="0,0,10,10" />
+                        <co:VButton Content="成功按钮" Type="Success" Margin="0,0,10,10" />
+                        <co:VButton Content="警告按钮" Type="Warning" Margin="0,0,10,10" />
+                        <co:VButton Content="危险按钮" Type="Danger" Margin="0,0,10,10" />
+                        <co:VButton Content="信息按钮" Type="Info" Margin="0,0,10,10" />
+                        <co:VButton Content="朴素按钮" Round="True" Margin="0,0,10,10" />
+                        <co:VButton Content="禁用按钮" IsEnabled="False" Margin="0,0,0,10" />
+                        <co:VButton Content="加载中" Type="Primary" IsLoading="True" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource AdminCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="标签" Style="{StaticResource AdminPanelTitleStyle}" />
+                        <WrapPanel>
+                            <co:VTag Content="默认" Type="Primary" Margin="0,0,8,8" />
+                            <co:VTag Content="成功" Type="Success" Margin="0,0,8,8" />
+                            <co:VTag Content="警告" Type="Warning" Margin="0,0,8,8" />
+                            <co:VTag Content="危险" Type="Danger" Margin="0,0,8,8" />
+                            <co:VTag Content="信息" Type="Info" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource AdminCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="头像" Style="{StaticResource AdminPanelTitleStyle}" />
+                        <StackPanel Orientation="Horizontal">
+                            <co:VAvatar Content="林" Shape="Circle" Width="40" Height="40" Margin="0,0,12,0" />
+                            <co:VAvatar Content="陈" Shape="Square" Size="Small" Width="28" Height="28" Margin="0,0,12,0" />
+                            <co:VAvatar Content="周" Shape="Circle" Size="Large" Width="56" Height="56" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource AdminCardStyle}" Margin="0,20,0,0">
+                <StackPanel>
+                    <TextBlock Text="进度条与评分" Style="{StaticResource AdminPanelTitleStyle}" />
+                    <co:VProgressBar Value="62" Maximum="100" Height="8" Margin="0,0,0,16" />
+                    <co:VRate Value="3.5" Max="5" AllowHalf="True" ShowScore="True" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

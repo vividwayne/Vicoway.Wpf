@@ -1,0 +1,142 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls"
+                    xmlns:enums="clr-namespace:Vicoway.Wpf.Enums">
+    <Style TargetType="controls:VInputNumber">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="Width" Value="180" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VInputNumber">
+                    <Border x:Name="Bd" CornerRadius="4" UseLayoutRounding="True"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="PART_DecreaseButton" Grid.Column="0" Width="36"
+                                    Background="Transparent" BorderThickness="0" Padding="0"
+                                    Cursor="Hand" FocusVisualStyle="{x:Null}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="DecreaseBd" Background="{DynamicResource VicowayFillBrush}"
+                                                BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="0,0,1,0"
+                                                CornerRadius="3,0,0,3">
+                                            <TextBlock x:Name="DecreaseSymbol" Text="−" FontSize="16"
+                                                       Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="DecreaseSymbol" Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="DecreaseBd" Property="Background" Value="{DynamicResource VicowayBorderLighterBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="DecreaseSymbol" Property="Foreground" Value="{DynamicResource VicowayDisabledBrush}" />
+                                                <Setter Property="Cursor" Value="Arrow" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <TextBox x:Name="PART_TextBox" Grid.Column="1"
+                                     Background="Transparent" BorderThickness="0"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     FontFamily="{TemplateBinding FontFamily}"
+                                     FontSize="{TemplateBinding FontSize}"
+                                     Padding="8,0" Margin="0" VerticalContentAlignment="Center"
+                                     HorizontalContentAlignment="Center" TextAlignment="Center"
+                                     FocusVisualStyle="{x:Null}" />
+                            <Button x:Name="PART_IncreaseButton" Grid.Column="2" Width="36"
+                                    Background="Transparent" BorderThickness="0" Padding="0"
+                                    Cursor="Hand" FocusVisualStyle="{x:Null}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="IncreaseBd" Background="{DynamicResource VicowayFillBrush}"
+                                                BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1,0,0,0"
+                                                CornerRadius="0,3,3,0">
+                                            <TextBlock x:Name="IncreaseSymbol" Text="+" FontSize="16"
+                                                       Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="IncreaseSymbol" Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsPressed" Value="True">
+                                                <Setter TargetName="IncreaseBd" Property="Background" Value="{DynamicResource VicowayBorderLighterBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="IncreaseSymbol" Property="Foreground" Value="{DynamicResource VicowayDisabledBrush}" />
+                                                <Setter Property="Cursor" Value="Arrow" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Controls" Value="False">
+                            <Setter TargetName="PART_DecreaseButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_IncreaseButton" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PART_TextBox" Property="Padding" Value="10,0" />
+                            <Setter TargetName="PART_TextBox" Property="TextAlignment" Value="Left" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource VicowayBorderHoverBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="Disabled" Value="True">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.65" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPlaceholderBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                            <Setter TargetName="Bd" Property="Opacity" Value="0.65" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPlaceholderBrush}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                        <Trigger Property="Size" Value="{x:Static enums:VSize.Small}">
+                            <Setter TargetName="PART_DecreaseButton" Property="Width" Value="32" />
+                            <Setter TargetName="PART_IncreaseButton" Property="Width" Value="32" />
+                        </Trigger>
+                        <Trigger Property="Size" Value="{x:Static enums:VSize.Large}">
+                            <Setter TargetName="PART_DecreaseButton" Property="Width" Value="40" />
+                            <Setter TargetName="PART_IncreaseButton" Property="Width" Value="40" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Size, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VSize.Small}">
+                <Setter Property="Height" Value="32" />
+                <Setter Property="FontSize" Value="13" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Size, RelativeSource={RelativeSource Self}}" Value="{x:Static enums:VSize.Large}">
+                <Setter Property="Height" Value="40" />
+                <Setter Property="FontSize" Value="16" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

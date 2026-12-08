@@ -1,0 +1,77 @@
+<Application x:Class="Vicoway.Wpf.Demo.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="Views/MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/DesignTokens.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="CardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="20" />
+            </Style>
+            <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource VicowayTextBrush}" />
+            </Style>
+            <Style x:Key="SubTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{DynamicResource VicowaySecondaryTextBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,6,0,0" />
+            </Style>
+            <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource VicowayTextBrush}" />
+                <Setter Property="Margin" Value="0,0,0,14" />
+            </Style>
+            <Style x:Key="SourceCodeButtonStyle" TargetType="Button">
+                <Setter Property="Width" Value="42" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Foreground" Value="{DynamicResource VicowaySecondaryTextBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                    BorderBrush="{DynamicResource VicowayBorderLightBrush}" BorderThickness="1" CornerRadius="4">
+                                <TextBlock Text="&lt;>" FontFamily="Cascadia Mono, Consolas" FontSize="14"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{TemplateBinding Foreground}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBorderBrush}" />
+                                    <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="CodeBoxStyle" TargetType="TextBox">
+                <Setter Property="IsReadOnly" Value="True" />
+                <Setter Property="FontFamily" Value="Cascadia Mono, Consolas" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="{DynamicResource VicowayTextBrush}" />
+                <Setter Property="Background" Value="{DynamicResource VicowaySubtleFillBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="MinHeight" Value="120" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

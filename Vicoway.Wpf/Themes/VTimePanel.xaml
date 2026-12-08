@@ -1,0 +1,148 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <!-- 列内每一格：32px，选中加粗变主色 -->
+    <Style x:Key="VicowayTimeSpinnerItemStyle" TargetType="ListBoxItem">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="ItemBd" Background="Transparent" CornerRadius="3" Margin="6,0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ItemBd" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 单列（滚动列表，隐藏滚动条） -->
+    <Style x:Key="VicowayTimeSpinnerListStyle" TargetType="ListBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource VicowayTimeSpinnerItemStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox">
+                    <ScrollViewer Focusable="False" Padding="0"
+                                  VerticalScrollBarVisibility="Hidden"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  CanContentScroll="False">
+                        <!-- 上下各留半屏：让第一项和最后一项也能滚到中间高亮带 -->
+                        <ItemsPresenter Margin="0,79,0,79" />
+                    </ScrollViewer>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 底部按钮：纯文字，右对齐 -->
+    <Style x:Key="VicowayTimePanelButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Padding" Value="8,0" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="BtnBd" Background="{TemplateBinding Background}" CornerRadius="3"
+                            Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="BtnBd" Property="Background" Value="{DynamicResource VicowayFillBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="controls:VTimePanel">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="Width" Value="200" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VTimePanel">
+                    <Border Background="{DynamicResource VicowaySurfaceBrush}"
+                            BorderBrush="{DynamicResource VicowayBorderLightBrush}"
+                            BorderThickness="1" CornerRadius="4">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="190" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <!-- 单位标题：时 / 分 / 秒 -->
+                            <UniformGrid x:Name="PART_HeaderHost" Grid.Row="0" Rows="1" Columns="3" Margin="0,10,0,2">
+                                <TextBlock x:Name="PART_HourHeader" Text="时" FontSize="12" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                                <TextBlock x:Name="PART_MinuteHeader" Text="分" FontSize="12" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                                <TextBlock x:Name="PART_SecondHeader" Text="秒" FontSize="12" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource VicowaySecondaryTextBrush}" />
+                            </UniformGrid>
+
+                            <!-- 三列滚轮 -->
+                            <Grid Grid.Row="1">
+                                <UniformGrid x:Name="PART_ColumnHost" Rows="1" Columns="3">
+
+                                    <Grid x:Name="PART_HourCell">
+                                        <ListBox x:Name="PART_HourList" Style="{StaticResource VicowayTimeSpinnerListStyle}" />
+                                    </Grid>
+
+                                    <Grid x:Name="PART_MinuteCell">
+                                        <ListBox x:Name="PART_MinuteList" Style="{StaticResource VicowayTimeSpinnerListStyle}" />
+                                    </Grid>
+
+                                    <Grid x:Name="PART_SecondCell">
+                                        <ListBox x:Name="PART_SecondList" Style="{StaticResource VicowayTimeSpinnerListStyle}" />
+                                    </Grid>
+                                </UniformGrid>
+
+                                <!-- 中间高亮带：和其它列对齐，纯装饰不挡点击 -->
+                                <Border Height="32" VerticalAlignment="Center" IsHitTestVisible="False"
+                                        Background="#0A000000" BorderBrush="{DynamicResource VicowayBorderLighterBrush}"
+                                        BorderThickness="0,1" />
+                            </Grid>
+
+                            <!-- 页脚 -->
+                            <Border Grid.Row="2" BorderBrush="{DynamicResource VicowayBorderLighterBrush}"
+                                    BorderThickness="0,1,0,0" Padding="0,4,6,4">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button x:Name="PART_Cancel" Content="取消"
+                                            Style="{StaticResource VicowayTimePanelButtonStyle}" />
+                                    <Button x:Name="PART_Confirm" Content="确定"
+                                            Style="{StaticResource VicowayTimePanelButtonStyle}"
+                                            Foreground="{DynamicResource VicowayPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style TargetType="controls:VRadioButton">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="Microsoft YaHei UI, 微软雅黑" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource VicowayRegularTextBrush}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VRadioButton">
+                    <Grid VerticalAlignment="Center"
+                          TextElement.Foreground="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}">
+                        <StackPanel x:Name="BasicContent" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="Circle" Width="16" Height="16" Background="{DynamicResource VicowaySurfaceBrush}"
+                                    BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1" CornerRadius="8">
+                                <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{DynamicResource VicowayPrimaryBrush}" Visibility="Collapsed" />
+                            </Border>
+                            <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <Border x:Name="BorderedContent" Visibility="Collapsed" Background="{DynamicResource VicowaySurfaceBrush}"
+                                BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="15,9">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border x:Name="BorderedCircle" Width="16" Height="16" Background="{DynamicResource VicowaySurfaceBrush}"
+                                        BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1" CornerRadius="8">
+                                    <Ellipse x:Name="BorderedDot" Width="8" Height="8" Fill="{DynamicResource VicowayPrimaryBrush}" Visibility="Collapsed" />
+                                </Border>
+                                <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="ButtonContent" Visibility="Collapsed" Background="{DynamicResource VicowaySurfaceBrush}"
+                                BorderBrush="{DynamicResource VicowayBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="15,9">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsBordered" Value="True">
+                            <Setter TargetName="BasicContent" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="BorderedContent" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsButton" Value="True">
+                            <Setter TargetName="BasicContent" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="BorderedContent" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ButtonContent" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedCircle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="ButtonContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedCircle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="ButtonContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Circle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="Dot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="BorderedCircle" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedDot" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="BorderedContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="BorderedContent" Property="Background" Value="{DynamicResource VicowayPrimaryLightBrush}" />
+                            <Setter TargetName="ButtonContent" Property="BorderBrush" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="ButtonContent" Property="Background" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource VicowayPrimaryBrush}" />
+                            <Setter TargetName="ButtonContent" Property="TextElement.Foreground" Value="{DynamicResource VicowayOnPrimaryBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
