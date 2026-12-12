@@ -85,6 +85,66 @@ xmlns:enums="clr-namespace:Vicoway.Wpf.Enums;assembly=Vicoway.Wpf"
 
 `VUploadFile` 有 `Name`、`Length`、`FilePath`、`Status`、`Progress`、`Error`。状态常量是 `Pending`、`Uploading`、`Success`、`Failed`。
 
+### VSlider
+
+继承 `Control`。在最小值和最大值之间拖动取值。
+
+| 成员 | 说明 |
+| --- | --- |
+| `Value` | 当前值，双向绑定 |
+| `Minimum` / `Maximum` | 范围 |
+| `Step` | 步长：拖动时按它吸附 |
+| `Precision` | 小数位数；`-1` 不取整 |
+| `ShowValue` | 一直显示数值气泡；不设时只在悬停 / 拖动 / 聚焦时显示 |
+| `ValueChanged` | 值变化（路由事件） |
+
+键盘：`←` `→` 步进，`PageUp` / `PageDown` 十个步长，`Home` / `End` 到两端。
+
+### VForm / VFormItem
+
+`VForm` 继承 `ItemsControl`，纵向排列表单项；`VFormItem` 继承 `ContentControl`，内容就是输入控件。
+
+| 成员 | 说明 |
+| --- | --- |
+| `VForm.LabelWidth` | 标题列宽（可继承附加属性，表单项可单独覆盖） |
+| `VForm.LabelPosition` | `Left` / `Top`（可继承附加属性） |
+| `VForm.Validate()` | 校验全部表单项，全部通过返回 `true` |
+| `VForm.ClearErrors()` | 清掉所有提示 |
+| `VForm.Errors` | 当前所有「标题：提示」 |
+| `VFormItem.Label` / `IsRequired` | 标题与必填星号 |
+| `VFormItem.Rules` | 校验规则集合 |
+| `VFormItem.Error` | 当前提示 |
+| `VFormItem.ValueMember` | 指定从内容控件上读哪个属性；不填就按控件类型自动读 |
+| `VFormItem.ReadValue()` / `Validate()` | 读当前值 / 单独校验 |
+
+内置规则：`VRequiredRule`、`VLengthRule`（`Min` / `Max`）、`VRangeRule`（`Min` / `Max`）、`VPatternRule`（`Pattern`）、`VCustomRule`（`Validator` 委托，返回 `null` 表示通过）。失焦时会对报过错的项复校。
+
+```xml
+<co:VForm LabelWidth="90">
+    <co:VFormItem Label="名称" IsRequired="True">
+        <co:VFormItem.Rules>
+            <co:VRequiredRule />
+            <co:VLengthRule Min="2" Max="20" />
+        </co:VFormItem.Rules>
+        <co:VInput />
+    </co:VFormItem>
+</co:VForm>
+```
+
+### VTree / VTreeSelect
+
+`VTree` 继承 `TreeView`，带展开箭头、悬停和选中态；`VTreeSelect` 是下拉里放一棵树的树选择。
+
+| 成员 | 说明 |
+| --- | --- |
+| `VTreeSelect.ItemsSource` | `VTreeNode` 层级 |
+| `VTreeSelect.SelectedValue` | 选中节点的 `Value`，双向绑定 |
+| `VTreeSelect.SelectedNode` | 当前节点 |
+| `VTreeSelect.Placeholder` | 未选择时的占位文字 |
+| `VTreeNode.Header` / `Value` / `Children` / `IsExpanded` | 节点数据 |
+
+选中后显示标题路径（如「总部 / 研发中心 / 前端组」）并自动收起下拉。键盘：`←` `→` 收起 / 展开，`↑` `↓` 移动。
+
 ## 日期与时间
 
 日期类控件都支持占位符、清除、是否可手输、最小 / 最大日期。

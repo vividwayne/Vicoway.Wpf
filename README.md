@@ -41,9 +41,9 @@ Element UI 风格的 WPF 控件库。用熟悉的按钮、表单、表格、日�
 | 分类 | 控件 |
 | --- | --- |
 | 基础 | `VButton`、`VDivider` |
-| 表单 | `VInput`、`VPasswordBox`、`VInputNumber`、`VSelect`、`VCheckBox`、`VRadioButton`、`VRadioGroup`、`VSwitch`、`VRate`、`VUpload` |
+| 表单 | `VForm`、`VFormItem`、`VInput`、`VPasswordBox`、`VInputNumber`、`VSlider`、`VSelect`、`VCheckBox`、`VRadioButton`、`VRadioGroup`、`VSwitch`、`VRate`、`VUpload` |
 | 日期时间 | `VDatePicker`、`VDateTimePicker`、`VDateRangePicker`、`VTimePicker`、`VTimeRangePicker`、`VTimeSelect`、`VTimePanel` |
-| 数据展示 | `VTable`、`VPagination`、`VTag`、`VBadge`、`VAvatar`、`VProgressBar`、`VCard`、`VCollapse`、`VCarousel`、`VSteps` |
+| 数据展示 | `VTable`、`VPagination`、`VTree`、`VTreeSelect`、`VTag`、`VBadge`、`VAvatar`、`VProgressBar`、`VCard`、`VCollapse`、`VCarousel`、`VSteps` |
 | 反馈 | `VDialog`、`VMessage`、`VNotification`、`VMessageBox`、`VTooltip`、`VPopover`、`VPopconfirm` |
 | 窗口与主题 | `VWindow`、`ThemeManager`、`ThemeColors` |
 
@@ -133,10 +133,14 @@ private void Save_Click(object sender, RoutedEventArgs e)
 ThemeManager.ApplyTheme(ThemeMode.Light);
 ThemeManager.ApplyTheme(ThemeMode.Dark);
 ThemeManager.ApplyTheme(ThemeMode.HighContrast);
+ThemeManager.ApplyTheme(ThemeMode.Warm);      // 暖色
+ThemeManager.ApplyTheme(ThemeMode.Forest);    // 护眼绿
+ThemeManager.ApplyTheme(ThemeMode.Nord);      // 冷蓝灰
+ThemeManager.ApplyTheme(ThemeMode.Mono);      // 极简灰
 ```
 
 - `Light` 使用 `Themes/DesignTokens.xaml`，主色 `#409EFF`。
-- `Dark` 和 `HighContrast` 是覆盖在浅色令牌之上的资源字典，键名相同。
+- 其它配色都是覆盖在浅色令牌之上的资源字典（`Themes/Theme.*.xaml`），键名相同。
 - 高对比度主题跟随系统高亮色。
 - `ThemeManager.ThemeChanged` 可在切换后刷新自己绘制的内容。
 - `ThemeColors` 提供同一套颜色的代码访问入口，找不到资源时回退到浅色默认值。
@@ -165,3 +169,37 @@ ThemeManager.ApplyTheme(ThemeMode.HighContrast);
 - `VTable` 打开分页后只渲染页脚，不会自动切开 `ItemsSource`。翻页时在 `PaginationChanged` 里换数据，并维护 `CurrentPage`、`PageSize`、`TotalCount`。
 - 上传控件默认只维护文件列表。真正的上传逻辑通过 `UploadHandler` 接入。
 - 库尚未发布到 NuGet。当前通过项目引用使用；若要打包，可在 `Vicoway.Wpf` 上执行 `dotnet pack`。
+
+## 玻璃磨砂（与配色正交）
+
+主题拆成三个互相独立的维度，可以自由搭配。
+
+**配色**：见上面的「主题」一节。
+
+**玻璃磨砂**（和配色正交：深色配色 + 玻璃 = 深色玻璃）：
+
+```csharp
+ThemeManager.ApplyGlass(GlassOptions.Standard, GlassBackdrop.Aurora);
+ThemeManager.ApplyGlass(GlassOptions.Clear);      // 通透
+ThemeManager.ApplyGlass(GlassOptions.Heavy);      // 厚重
+ThemeManager.ApplyGlass(null);                    // 关掉
+
+// 五个维度都能单独调，再调一次就是替换画刷，控件立即生效
+ThemeManager.ApplyGlass(new GlassOptions
+{
+    Opacity = 0.35,        // 表面不透明度
+    InputOpacity = 0.55,   // 输入框不透明度（更实，保证文字可读）
+    Frost = 0.5,           // 磨砂颗粒
+    Edge = 0.6,            // 描边高光
+    Shadow = 0.5           // 投影
+}, GlassBackdrop.Sunset);  // None / Aurora 极光 / Sunset 落日 / Ocean 海洋
+```
+
+玻璃质感由 `Themes/Glass.xaml` 提供：它不复制任何控件模板，只用 `BasedOn` 追加画刷，所以控件行为、模板部件、尺寸度量全都不变。窗口用 `Background="{DynamicResource VicowayGlassBackdropBrush}"` 铺上背景，玻璃表面才能透出来。组件演示的「主题与玻璃」页可以直接调这三个维度。
+
+WPF 无法对单个控件做“背后内容模糊”，通透感靠窗口背景透出来；弹层是独立窗口，透不出窗口背景，所以用接近不透明的 `VicowayPopupBrush` 保证文字可读。
+
+## 文档
+
+- [组件说明](docs/components.md)：各控件的关键成员和用法。
+- [控件开发踩坑记录](docs/pitfalls.md)：改控件前必读。鼠标捕获、模板部件查找、滚动单位、事件泄漏、对齐精度这些“看着正常但点不动 / 对不齐 / 内存涨”的坑都在里面，附自查清单。
