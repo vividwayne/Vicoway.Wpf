@@ -10,6 +10,26 @@
     <AssemblyName>Vicoway.Wpf</AssemblyName>
     <Version>1.0.0</Version>
     <Description>Element UI 风格的 WPF 控件库（按钮、输入、选择、表格、日期时间、弹窗、消息通知等），自带浅色/深色/高对比度三套主题。</Description>
+
+    <!-- NuGet 打包元数据 -->
+    <PackageId>Vicoway.Wpf</PackageId>
+    <Authors>vividwayne</Authors>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageTags>wpf;controls;ui;element-ui;datagrid;datepicker;treeview;slider;form;theme</PackageTags>
+    <ProjectUrl>https://github.com/vividwayne/Vicoway.Wpf</ProjectUrl>
+    <RepositoryUrl>https://github.com/vividwayne/Vicoway.Wpf</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- 符号包：消费方调试时能看到源码行号 -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 仓库根目录的 README 和 docs 下的图标要打进包，nuget.org 详情页直接用 -->
+    <None Include="..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\docs\icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 
 </Project>
