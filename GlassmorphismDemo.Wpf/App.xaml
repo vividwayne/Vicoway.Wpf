@@ -5,9 +5,10 @@
   <Application.Resources>
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
-        <!-- 先加载基础令牌，再用玻璃主题覆盖；控件模板本身不需要改 -->
-        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/DesignTokens.xaml" />
-        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/Theme.Glass.xaml" />
+        <!-- 玻璃皮肤的控件样式是「重新声明同名样式 + BasedOn 原样式」，原样式必须在解析时可见，
+             所以先合并 Generic.xaml（它自己会带 DesignTokens），再合并 Glass.xaml -->
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/Generic.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/Glass.xaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>

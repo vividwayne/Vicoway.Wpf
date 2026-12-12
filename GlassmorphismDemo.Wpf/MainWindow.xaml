@@ -282,22 +282,22 @@
                   <TextBlock FontFamily="Cascadia Mono, Consolas"
                              FontSize="11"
                              Foreground="{DynamicResource VicowayPrimaryBrush}"
-                             Text="Theme.Glass.xaml" />
+                             Text="Themes/Glass.xaml" />
                   <TextBlock Margin="0,6,0,0"
                              FontFamily="Cascadia Mono, Consolas"
                              FontSize="10"
                              Foreground="{DynamicResource VicowaySecondaryTextBrush}"
-                             Text="VicowaySurfaceBrush     = #29FFFFFF" />
+                             Text="VicowaySurfaceBrush     = #59FFFFFF" />
                   <TextBlock Margin="0,3,0,0"
                              FontFamily="Cascadia Mono, Consolas"
                              FontSize="10"
                              Foreground="{DynamicResource VicowaySecondaryTextBrush}"
-                             Text="VicowayCardBorderBrush  = #A6FFFFFF → #4DFFFFFF" />
+                             Text="VicowayCardBorderBrush  = #B3FFFFFF → #59FFFFFF" />
                   <TextBlock Margin="0,3,0,0"
                              FontFamily="Cascadia Mono, Consolas"
                              FontSize="10"
                              Foreground="{DynamicResource VicowaySecondaryTextBrush}"
-                             Text="VicowayCardShadowBrush  = #291F234A · 模糊 40 · 偏移 18" />
+                             Text="VicowayCardShadowBrush  = #331F234A · 模糊 40 · 偏移 18" />
                 </StackPanel>
               </Border>
 

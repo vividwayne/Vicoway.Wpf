@@ -92,7 +92,7 @@ public partial class MainWindow : VWindow
             : VTagType.Info;
 
         var glass = Application.Current.Resources.MergedDictionaries.FirstOrDefault(dictionary =>
-            dictionary.Source?.OriginalString.EndsWith("/Themes/Theme.Glass.xaml", StringComparison.OrdinalIgnoreCase) == true);
+            dictionary.Source?.OriginalString.EndsWith("/Themes/Glass.xaml", StringComparison.OrdinalIgnoreCase) == true);
         if (glass is null)
         {
             return;
