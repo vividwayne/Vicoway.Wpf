@@ -18,6 +18,9 @@
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VBadge.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VAvatar.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VInputNumber.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VSlider.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VForm.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VTree.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VRate.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VDateTimePicker.xaml" />
         <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/VTimePanel.xaml" />

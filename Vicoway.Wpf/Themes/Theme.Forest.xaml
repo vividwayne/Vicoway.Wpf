@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 护眼绿主题：绿色主色 + 极浅绿底，降低对比疲劳 -->
+    <Color x:Key="VicowayShadowColor">#000000</Color>
+    <SolidColorBrush x:Key="VicowayPrimaryBrush" Color="#2F9E6E" />
+    <SolidColorBrush x:Key="VicowayPrimaryHoverBrush" Color="#45B382" />
+    <SolidColorBrush x:Key="VicowayPrimaryPressedBrush" Color="#26875E" />
+    <SolidColorBrush x:Key="VicowayPrimaryLightBrush" Color="#E8F6EF" />
+    <SolidColorBrush x:Key="VicowayPrimaryBorderBrush" Color="#B7E0CB" />
+    <SolidColorBrush x:Key="VicowayPrimaryButtonHoverBorderBrush" Color="#6FC79B" />
+    <SolidColorBrush x:Key="VicowayPrimaryLinkHoverBrush" Color="#26875E" />
+    <SolidColorBrush x:Key="VicowayPrimaryLinkPressedBrush" Color="#1E6E4B" />
+    <SolidColorBrush x:Key="VicowaySuccessBrush" Color="#3FA34D" />
+    <SolidColorBrush x:Key="VicowaySuccessHoverBrush" Color="#57B864" />
+    <SolidColorBrush x:Key="VicowaySuccessPressedBrush" Color="#358C42" />
+    <SolidColorBrush x:Key="VicowaySuccessLightBrush" Color="#EAF6EC" />
+    <SolidColorBrush x:Key="VicowaySuccessBorderBrush" Color="#BFE3C6" />
+    <SolidColorBrush x:Key="VicowaySuccessLinkHoverBrush" Color="#358C42" />
+    <SolidColorBrush x:Key="VicowaySuccessLinkPressedBrush" Color="#2B7536" />
+    <SolidColorBrush x:Key="VicowayWarningBrush" Color="#D99A2B" />
+    <SolidColorBrush x:Key="VicowayWarningHoverBrush" Color="#E5AD4A" />
+    <SolidColorBrush x:Key="VicowayWarningPressedBrush" Color="#C58822" />
+    <SolidColorBrush x:Key="VicowayWarningLightBrush" Color="#FBF2E0" />
+    <SolidColorBrush x:Key="VicowayWarningBorderBrush" Color="#EED8AC" />
+    <SolidColorBrush x:Key="VicowayWarningLinkHoverBrush" Color="#C58822" />
+    <SolidColorBrush x:Key="VicowayWarningLinkPressedBrush" Color="#A8731B" />
+    <SolidColorBrush x:Key="VicowayDangerBrush" Color="#D9534F" />
+    <SolidColorBrush x:Key="VicowayDangerHoverBrush" Color="#E46D69" />
+    <SolidColorBrush x:Key="VicowayDangerPressedBrush" Color="#C44340" />
+    <SolidColorBrush x:Key="VicowayDangerLightBrush" Color="#FBECEB" />
+    <SolidColorBrush x:Key="VicowayDangerBorderBrush" Color="#F2C4C2" />
+    <SolidColorBrush x:Key="VicowayDangerLinkHoverBrush" Color="#C44340" />
+    <SolidColorBrush x:Key="VicowayDangerLinkPressedBrush" Color="#A83734" />
+    <SolidColorBrush x:Key="VicowayInfoBrush" Color="#6E8A7D" />
+    <SolidColorBrush x:Key="VicowayInfoHoverBrush" Color="#819A8E" />
+    <SolidColorBrush x:Key="VicowayInfoPressedBrush" Color="#5F7A6E" />
+    <SolidColorBrush x:Key="VicowayInfoLightBrush" Color="#EFF3F1" />
+    <SolidColorBrush x:Key="VicowayInfoBorderBrush" Color="#CBD8D1" />
+    <SolidColorBrush x:Key="VicowayInfoLinkHoverBrush" Color="#5F7A6E" />
+    <SolidColorBrush x:Key="VicowayInfoLinkPressedBrush" Color="#4D655A" />
+    <SolidColorBrush x:Key="VicowayTextBrush" Color="#1F2D26" />
+    <SolidColorBrush x:Key="VicowayRegularTextBrush" Color="#3F5148" />
+    <SolidColorBrush x:Key="VicowaySecondaryTextBrush" Color="#6C7F75" />
+    <SolidColorBrush x:Key="VicowayPlaceholderBrush" Color="#93A39A" />
+    <SolidColorBrush x:Key="VicowayDisabledBrush" Color="#B4C0B9" />
+    <SolidColorBrush x:Key="VicowayOnPrimaryBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="VicowaySurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="VicowayPopupBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="VicowayFillBrush" Color="#F2F7F4" />
+    <SolidColorBrush x:Key="VicowayFillLightBrush" Color="#F7FAF8" />
+    <SolidColorBrush x:Key="VicowaySubtleFillBrush" Color="#F8FBF9" />
+    <SolidColorBrush x:Key="VicowayAlternatingRowBrush" Color="#F5F9F6" />
+    <SolidColorBrush x:Key="VicowayCodeBackgroundBrush" Color="#1E2A24" />
+    <SolidColorBrush x:Key="VicowayCodeForegroundBrush" Color="#C5D6CC" />
+    <SolidColorBrush x:Key="VicowayLoadingOverlayBrush" Color="#80FFFFFF" />
+    <SolidColorBrush x:Key="VicowayThumbBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="VicowayBorderBrush" Color="#D5E2DA" />
+    <SolidColorBrush x:Key="VicowayBorderLightBrush" Color="#E0EAE4" />
+    <SolidColorBrush x:Key="VicowayCardBorderBrush" Color="#D5E2DA" />
+    <SolidColorBrush x:Key="VicowayBorderLighterBrush" Color="#E8F0EB" />
+    <SolidColorBrush x:Key="VicowayBorderHoverBrush" Color="#B9CCC1" />
+</ResourceDictionary>

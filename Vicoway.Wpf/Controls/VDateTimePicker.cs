@@ -269,8 +269,9 @@ public abstract class VDateTimePickerBase : Control
         _timePanel = GetTemplateChild("TimePanel") as FrameworkElement;
         _timeSpinner = GetTemplateChild("TimeSpinner") as VTimePanel;
         _rangeComboStyleSource = GetTemplateChild("RangeComboStyleSource") as ComboBox;
-        _calendarIcon = GetTemplateChild("CalendarIcon") as FrameworkElement;
-        _clockIcon = GetTemplateChild("ClockIcon") as FrameworkElement;
+        // 日历 / 时钟图标画在 Toggle 的模板里，本控件的 GetTemplateChild 找不到，UpdateIcons 里现取
+        _calendarIcon = null;
+        _clockIcon = null;
         _rangePanel = GetTemplateChild("RangePanel") as FrameworkElement;
         _rangeStartCalendar = GetTemplateChild("RangeStartCalendar") as System.Windows.Controls.Calendar;
         _rangeEndCalendar = GetTemplateChild("RangeEndCalendar") as System.Windows.Controls.Calendar;
@@ -653,10 +654,20 @@ public abstract class VDateTimePickerBase : Control
 
     protected void UpdateIcons()
     {
+        // 图标在 ToggleButton 的模板里，要先让 Toggle 把模板套上才能按名字取到；
+        // 取不到就一个都不显示——绝不能让日历和时钟叠着画
+        if (_toggle is not null && (_calendarIcon is null || _clockIcon is null))
+        {
+            _toggle.ApplyTemplate();
+            _calendarIcon ??= _toggle.Template?.FindName("CalendarIcon", _toggle) as FrameworkElement;
+            _clockIcon ??= _toggle.Template?.FindName("ClockIcon", _toggle) as FrameworkElement;
+        }
+
+        var showClock = Kind is PickerKind.Time or PickerKind.TimeRange;
         if (_calendarIcon != null)
-            _calendarIcon.Visibility = Kind is PickerKind.Time or PickerKind.TimeRange ? Visibility.Collapsed : Visibility.Visible;
+            _calendarIcon.Visibility = showClock ? Visibility.Collapsed : Visibility.Visible;
         if (_clockIcon != null)
-            _clockIcon.Visibility = Kind is PickerKind.Time or PickerKind.TimeRange ? Visibility.Visible : Visibility.Collapsed;
+            _clockIcon.Visibility = showClock ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private static void PopulateTimeItems(ComboBox? comboBox, int maximum)
@@ -755,8 +766,15 @@ public abstract class VDateTimePickerBase : Control
     {
         if (!IsEnabled || _popup == null || _input == null)
             return;
+
+        // 输入框在 MouseDown 时抓了鼠标，要靠它自己处理 MouseUp 才放得掉。
+        // 这里一旦把 Preview 标成已处理，TextBox 就收不到 MouseUp，捕获会一直留在输入框上：
+        // 之后的鼠标消息全发给它，弹出面板和页面上其它控件都点不动，看着就像卡死。
+        // 所以先把捕获放掉，并且不标记已处理，让 TextBox 正常走完自己的 MouseUp。
+        if (ReferenceEquals(Mouse.Captured, _input))
+            Mouse.Capture(null);
+
         OpenPopup();
-        e.Handled = true;
     }
 
     private void Popup_Opened(object? sender, EventArgs e)

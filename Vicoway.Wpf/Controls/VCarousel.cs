@@ -1,5 +1,7 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -248,6 +250,29 @@ public class VCarousel : ItemsControl
         StartTimer();
     }
 
+    /// <summary>键盘翻页：横向用左右键，竖向用上下键。</summary>
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!IsEnabled || Slides.Length <= 1)
+            return;
+
+        var horizontal = Direction == VCarouselDirection.Horizontal;
+        var previous = horizontal ? Key.Left : Key.Up;
+        var next = horizontal ? Key.Right : Key.Down;
+
+        if (e.Key == previous)
+        {
+            Prev();
+            e.Handled = true;
+        }
+        else if (e.Key == next)
+        {
+            Next();
+            e.Handled = true;
+        }
+    }
+
     private void OnUnloaded(object sender, RoutedEventArgs e) => StopTimer();
 
     private void InitializeCurrent()
@@ -434,17 +459,22 @@ public class VCarousel : ItemsControl
 
         for (var i = 0; i < slides.Length; i++)
         {
-            var bar = new Border
+            // 用 Button 而不是 Border：指示器要能用 Tab 走焦点、用回车 / 空格触发，
+            // Border 不参与焦点，键盘用户根本够不到
+            var bar = new Button
             {
                 Tag = i,
                 Cursor = Cursors.Hand,
-                CornerRadius = new CornerRadius(2),
                 Margin = vertical ? new Thickness(0, 4, 0, 4) : new Thickness(4, 0, 4, 0),
                 Width = vertical ? 3 : 24,
-                Height = vertical ? 20 : 3
+                Height = vertical ? 20 : 3,
+                BorderThickness = new Thickness(0),
+                Padding = new Thickness(0),
+                Template = IndicatorTemplate
             };
+            AutomationProperties.SetName(bar, $"第 {i + 1} 页");
 
-            bar.MouseLeftButtonUp += OnIndicatorClick;
+            bar.Click += OnIndicatorClick;
             bar.MouseEnter += OnIndicatorEnter;
             _indicators.Children.Add(bar);
         }
@@ -452,9 +482,25 @@ public class VCarousel : ItemsControl
         UpdateIndicatorState();
     }
 
-    private void OnIndicatorClick(object sender, MouseButtonEventArgs e)
+    /// <summary>指示器的模板：只画一块带圆角的底色，尺寸和颜色都跟着按钮本身走。</summary>
+    private static ControlTemplate CreateIndicatorTemplate()
     {
-        if (Trigger != VCarouselTrigger.Click || sender is not Border { Tag: int index })
+        var template = new ControlTemplate(typeof(Button));
+        var border = new FrameworkElementFactory(typeof(Border));
+        border.SetValue(Border.CornerRadiusProperty, new CornerRadius(2));
+        border.SetBinding(Border.BackgroundProperty, new Binding(nameof(Button.Background))
+        {
+            RelativeSource = RelativeSource.TemplatedParent
+        });
+        template.VisualTree = border;
+        return template;
+    }
+
+    private static readonly ControlTemplate IndicatorTemplate = CreateIndicatorTemplate();
+
+    private void OnIndicatorClick(object sender, RoutedEventArgs e)
+    {
+        if (Trigger != VCarouselTrigger.Click || sender is not Button { Tag: int index })
             return;
 
         SetActiveItem(index);
@@ -463,7 +509,7 @@ public class VCarousel : ItemsControl
 
     private void OnIndicatorEnter(object sender, MouseEventArgs e)
     {
-        if (Trigger != VCarouselTrigger.Hover || sender is not Border { Tag: int index })
+        if (Trigger != VCarouselTrigger.Hover || sender is not Button { Tag: int index })
             return;
 
         SetActiveItem(index);
@@ -481,7 +527,7 @@ public class VCarousel : ItemsControl
 
         for (var i = 0; i < _indicators.Children.Count; i++)
         {
-            if (_indicators.Children[i] is not Border bar)
+            if (_indicators.Children[i] is not Button bar)
                 continue;
 
             var active = i == _currentIndex;

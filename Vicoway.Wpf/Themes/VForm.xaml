@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <Style TargetType="controls:VForm">
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <StackPanel />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VForm">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}">
+                        <ItemsPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--
+        表单项的排版由代码摆位（UpdateLayoutMode）：标题在左 / 在上是两套行列关系，
+        模板只提供部件，具体行列在代码里按 VForm.LabelPosition 调整。
+    -->
+    <Style TargetType="controls:VFormItem">
+        <Setter Property="Margin" Value="0,0,0,16" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:VFormItem">
+                    <Grid x:Name="PART_Root">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock x:Name="PART_Required" Text="*" FontSize="14"
+                                   Foreground="{DynamicResource VicowayDangerBrush}"
+                                   VerticalAlignment="Center" Visibility="Collapsed" />
+                        <TextBlock x:Name="PART_Label" Text="{TemplateBinding Label}" FontSize="14"
+                                   Foreground="{DynamicResource VicowayRegularTextBrush}"
+                                   VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <ContentPresenter x:Name="PART_Content" VerticalAlignment="Center"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <TextBlock x:Name="PART_Error" Grid.Row="1" Grid.Column="2" FontSize="12"
+                                   Margin="0,4,0,0" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource VicowayDangerBrush}"
+                                   Text="{TemplateBinding Error}" Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsRequired" Value="True">
+                            <Setter TargetName="PART_Required" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

@@ -124,6 +124,10 @@
                             <co:VSelectItem Value="Light" Label="Light" />
                             <co:VSelectItem Value="Dark" Label="Dark" />
                             <co:VSelectItem Value="HighContrast" Label="High Contrast" />
+                            <co:VSelectItem Value="Warm" Label="Warm" />
+                            <co:VSelectItem Value="Forest" Label="Forest" />
+                            <co:VSelectItem Value="Nord" Label="Nord" />
+                            <co:VSelectItem Value="Mono" Label="Mono" />
                         </co:VSelect>
                     </StackPanel>
                 </Grid>

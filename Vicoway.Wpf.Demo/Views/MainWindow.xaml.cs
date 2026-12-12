@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -145,6 +146,27 @@ public partial class MainWindow : VWindow
         });
         MenuItems.Add(new DemoMenuItem
         {
+            Title = "Tree",
+            Description = "树形控件与树选择",
+            IconGeometry = "M 3,3 L 7,3 L 7,7 L 3,7 Z M 9,9 L 13,9 L 13,13 L 9,13 Z M 5,7 L 5,11 L 9,11",
+            PageKey = "tree"
+        });
+        MenuItems.Add(new DemoMenuItem
+        {
+            Title = "Form",
+            Description = "表单：标题、校验规则与整体校验",
+            IconGeometry = "M 2,3 L 14,3 L 14,5 L 2,5 Z M 2,8 L 14,8 L 14,10 L 2,10 Z M 2,13 L 14,13 L 14,15 L 2,15 Z",
+            PageKey = "form"
+        });
+        MenuItems.Add(new DemoMenuItem
+        {
+            Title = "Slider",
+            Description = "滑块：步长、精度与键盘操作",
+            IconGeometry = "M 2,8 L 14,8 M 9,5 L 12,8 L 9,11",
+            PageKey = "slider"
+        });
+        MenuItems.Add(new DemoMenuItem
+        {
             Title = "Rate",
             Description = "评分、半星、辅助文字与只读",
             IconGeometry = "M 8,0.5 L 10.3,5.1 L 15.4,5.8 L 11.7,9.4 L 12.6,14.5 L 8,12.1 L 3.4,14.5 L 4.3,9.4 L 0.6,5.8 L 5.7,5.1 Z",
@@ -257,6 +279,13 @@ public partial class MainWindow : VWindow
         });
         MenuItems.Add(new DemoMenuItem
         {
+            Title = "主题与玻璃",
+            Description = "配色、玻璃质感与背景氛围自由搭配",
+            IconGeometry = "M 2,2 L 14,2 L 14,14 L 2,14 Z M 2,8 L 14,8 M 8,2 L 8,14",
+            PageKey = "theme"
+        });
+        MenuItems.Add(new DemoMenuItem
+        {
             Title = "Popconfirm",
             Description = "气泡确认框：就地确认删除",
             IconGeometry = "M 2,3 L 16,3 L 16,12 L 8,12 L 4,15 L 4,12 L 2,12 Z M 6,7 L 8,9 L 11,6",
@@ -279,6 +308,9 @@ public partial class MainWindow : VWindow
         _pageFactories["avatar"] = () => new AvatarPage();
         _pageFactories["input-number"] = () => new InputNumberPage();
         _pageFactories["rate"] = () => new RatePage();
+        _pageFactories["slider"] = () => new SliderPage();
+        _pageFactories["form"] = () => new FormPage();
+        _pageFactories["tree"] = () => new TreePage();
         _pageFactories["time-picker"] = () => new TimePickerPage();
         _pageFactories["date-picker"] = () => new DatePickerPage();
         _pageFactories["datetime-picker"] = () => new DateTimePickerPage();
@@ -296,6 +328,7 @@ public partial class MainWindow : VWindow
         _pageFactories["tooltip"] = () => new TooltipPage();
         _pageFactories["popover"] = () => new PopoverPage();
         _pageFactories["popconfirm"] = () => new PopconfirmPage();
+        _pageFactories["theme"] = () => new ThemePage();
 
         MenuList.SelectedItem = MenuItems[0];
         if (Environment.GetEnvironmentVariable("AUTOTEST") == "1")
@@ -372,6 +405,7 @@ public partial class MainWindow : VWindow
         SaveImage("demo-select.png");
         VerifySourceButtons((ExamplePage)ContentHost.Content);
         VerifySelectItemPadding();
+        await VerifySelectVirtualization();
         SelectPage("checkbox");
         UpdateLayout();
         SaveImage("demo-checkbox.png");
@@ -476,6 +510,8 @@ public partial class MainWindow : VWindow
             CapturePickerPopup((VDateTimePickerBase)rangePage.FindName("DateTimeRangePicker")!, "demo-datetime-range-picker-popup.png");
             CapturePickerPopup((VDateTimePickerBase)rangePage.FindName("MonthRangePicker")!, "demo-month-range-picker-popup.png");
         }
+        VerifyNewControls();
+
         SelectPage("steps");
         UpdateLayout();
         SaveImage("demo-steps.png");
@@ -1724,19 +1760,23 @@ public partial class MainWindow : VWindow
     /// <summary>
     /// 运行中切换「系统标题栏 / 自定义标题栏」：窗口样式位、自绘标题栏显隐、WindowChrome 都要跟着变。
     /// </summary>
+    private static double ScrollProgress(ScrollViewer viewer)
+        => viewer.ScrollableHeight > 0 ? viewer.VerticalOffset / viewer.ScrollableHeight : 0d;
+
     /// <summary>
-    /// 卡片阴影开关：Never 不挂 Effect，Always 始终挂着。
+    /// 卡片阴影开关：阴影是单独一层 ShadowBorder（模糊投影），Always 常显，Hover 只在鼠标悬停时显，Never 不显。
     /// </summary>
     private void VerifyCardShadow()
     {
-        foreach (var (shadow, expectEffect) in new[]
+        foreach (var (shadow, expectVisible) in new[]
                  {
                      (VCardShadow.Always, true),
                      (VCardShadow.Hover, false),
                      (VCardShadow.Never, false)
                  })
         {
-            var card = new VCard { Width = 240, Shadow = shadow, Content = "阴影检查" };
+            // 关掉命中测试：自动化环境里鼠标可能正好停在卡片上，Hover 那张必须按「没悬停」算
+            var card = new VCard { Width = 240, Shadow = shadow, Content = "阴影检查", IsHitTestVisible = false };
             var host = FindVisualChild<UniformGrid>((DependencyObject)ContentHost.Content!, _ => true);
             if (host is null)
                 throw new InvalidOperationException("Card page shadow examples were not rendered.");
@@ -1744,11 +1784,11 @@ public partial class MainWindow : VWindow
             host.Children.Add(card);
             UpdateLayout();
 
-            var border = card.Template?.FindName("CardBorder", card) as Border;
-            var hasEffect = border?.Effect is not null;
-            if (hasEffect != expectEffect)
+            var shadowBorder = card.Template?.FindName("ShadowBorder", card) as Border;
+            var visible = shadowBorder?.Visibility == Visibility.Visible;
+            if (visible != expectVisible)
                 throw new InvalidOperationException(
-                    $"VCard Shadow={shadow} effect mismatch: expected {expectEffect}, got {hasEffect}.");
+                    $"VCard Shadow={shadow} shadow layer mismatch: expected visible={expectVisible}, got {visible}.");
 
             host.Children.Remove(card);
         }
@@ -1901,6 +1941,41 @@ public partial class MainWindow : VWindow
         UpdateLayout();
     }
 
+    /// <summary>
+    /// 下拉必须虚拟化：5000 条选项时只应该生成视口里的那十几个容器。
+    /// </summary>
+    private async Task VerifySelectVirtualization()
+    {
+        var select = new VSelect { Width = 200 };
+        for (var i = 0; i < 5000; i++)
+            select.Items.Add(new VSelectItem { Label = $"选项 {i}", Value = i });
+
+        var host = FindVisualChild<StackPanel>((DependencyObject)ContentHost.Content!, _ => true)
+                   ?? throw new InvalidOperationException("No host panel for the virtualization check");
+        host.Children.Add(select);
+        UpdateLayout();
+
+        select.IsDropDownOpen = true;
+        UpdateLayout();
+        // 弹层是独立窗口，布局要等它自己那一轮；虚拟化面板要有视口尺寸才会生成容器
+        await Task.Delay(300);
+        UpdateLayout();
+
+        // 数一下下拉里真正生成了多少个容器：虚拟化后只会有视口里的十几个
+        var dropDown = (select.Template.FindName("Popup", select) as Popup)?.Child as DependencyObject
+                       ?? throw new InvalidOperationException("Select dropdown was not opened");
+        var containers = FindVisualChildren<System.Windows.Controls.ComboBoxItem>(dropDown).Count();
+        if (containers == 0)
+            throw new InvalidOperationException("Dropdown did not render any item");
+        if (containers > 200)
+            throw new InvalidOperationException(
+                $"Dropdown is not virtualized: {containers} containers were generated for {select.Items.Count} items");
+
+        select.IsDropDownOpen = false;
+        host.Children.Remove(select);
+        UpdateLayout();
+    }
+
     private void VerifyThemes()
     {
         var lightSurface = (Application.Current.TryFindResource("VicowaySurfaceBrush") as SolidColorBrush)?.Color;
@@ -1919,10 +1994,163 @@ public partial class MainWindow : VWindow
             throw new InvalidOperationException("High contrast theme was not applied at runtime");
         SaveImage("demo-high-contrast.png");
 
+        // 新增的四套配色：切过去主色和填充色必须变（浅色配色的表面都是白的，不能拿表面判断）
+        var lightPrimary = (Application.Current.TryFindResource("VicowayPrimaryBrush") as SolidColorBrush)?.Color;
+        var lightFill = (Application.Current.TryFindResource("VicowayFillBrush") as SolidColorBrush)?.Color;
+        foreach (var mode in new[] { ThemeMode.Warm, ThemeMode.Forest, ThemeMode.Nord, ThemeMode.Mono })
+        {
+            ThemeManager.ApplyTheme(mode);
+            UpdateLayout();
+            var primary = (Application.Current.TryFindResource("VicowayPrimaryBrush") as SolidColorBrush)?.Color;
+            var fill = (Application.Current.TryFindResource("VicowayFillBrush") as SolidColorBrush)?.Color;
+            if (ThemeManager.CurrentTheme != mode || primary is null || fill is null ||
+                primary == lightPrimary || fill == lightFill)
+                throw new InvalidOperationException($"{mode} palette was not applied at runtime");
+        }
+
         ThemeSelector.SelectedValue = "Light";
         UpdateLayout();
         if (ThemeManager.CurrentTheme != ThemeMode.Light)
             throw new InvalidOperationException("Light theme was not restored");
+        if ((Application.Current.TryFindResource("VicowaySurfaceBrush") as SolidColorBrush)?.Color != lightSurface)
+            throw new InvalidOperationException("Light palette was not restored");
+
+        // 玻璃质感：和配色正交，开关都要干净
+        var before = Application.Current.Resources.MergedDictionaries.Count;
+        ThemeManager.ApplyGlass(GlassOptions.Standard, GlassBackdrop.Aurora);
+        UpdateLayout();
+        if (ThemeManager.CurrentGlass is null)
+            throw new InvalidOperationException("Glass was not applied");
+        var glassSurface = Application.Current.TryFindResource("VicowaySurfaceBrush") as SolidColorBrush;
+        if (glassSurface is null || glassSurface.Color.A == 255)
+            throw new InvalidOperationException("Glass did not make the surface translucent");
+        if (Application.Current.TryFindResource("VicowayGlassBackdropBrush") is not DrawingBrush)
+            throw new InvalidOperationException("Glass backdrop brush was not provided");
+        if (!HasMerged("/Themes/Glass.xaml"))
+            throw new InvalidOperationException("Glass.xaml was not merged");
+        SaveImage("demo-glass.png");
+
+        // 深色配色 + 玻璃 = 深色玻璃：表面应当是半透明的深色
+        ThemeManager.ApplyTheme(ThemeMode.Dark);
+        UpdateLayout();
+        var darkGlass = Application.Current.TryFindResource("VicowaySurfaceBrush") as SolidColorBrush;
+        if (darkGlass is null || darkGlass.Color.A == 255 || Luminance(darkGlass.Color) > 0.6)
+            throw new InvalidOperationException("Dark palette + glass did not produce a translucent dark surface");
+        SaveImage("demo-glass-dark.png");
+
+        ThemeManager.ApplyTheme(ThemeMode.Light);
+        ThemeManager.ApplyGlass(null);
+        UpdateLayout();
+        if (ThemeManager.CurrentGlass is not null)
+            throw new InvalidOperationException("Glass was not turned off");
+        if (HasMerged("/Themes/Glass.xaml") || HasMerged("/Themes/Generic.xaml"))
+            throw new InvalidOperationException("Glass dictionaries were not removed");
+        if (Application.Current.Resources.MergedDictionaries.Count != before)
+            throw new InvalidOperationException(
+                $"Merged dictionary count did not return to the original: {before} -> {Application.Current.Resources.MergedDictionaries.Count}");
+        if ((Application.Current.TryFindResource("VicowaySurfaceBrush") as SolidColorBrush)?.Color != lightSurface)
+            throw new InvalidOperationException("Surface token was not restored after leaving glass");
+    }
+
+    private static bool HasMerged(string suffix)
+        => Application.Current.Resources.MergedDictionaries.Any(dictionary =>
+            dictionary.Source?.OriginalString.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) == true);
+
+    private static double Luminance(Color color)
+        => (color.R * 0.299 + color.G * 0.587 + color.B * 0.114) / 255;
+
+
+    /// <summary>
+    /// 新增控件（滑块 / 表单 / 树选择）与无障碍名字的回归。
+    /// </summary>
+    private void VerifyNewControls()
+    {
+        var host = FindVisualChild<StackPanel>((DependencyObject)ContentHost.Content!, _ => true)
+                   ?? throw new InvalidOperationException("No host panel for the new control checks");
+
+        // ---- 滑块：钳制、步长吸附、精度 ----
+        var slider = new VSlider { Minimum = 0, Maximum = 100, Step = 10, Width = 200 };
+        host.Children.Add(slider);
+        UpdateLayout();
+        slider.Value = 150;
+        if (slider.Value != 100)
+            throw new InvalidOperationException($"Slider did not clamp to Maximum: {slider.Value}");
+        slider.Value = 44;
+        if (slider.Value != 40)
+            throw new InvalidOperationException($"Slider did not snap to Step: {slider.Value}");
+        slider.Precision = 0;
+        slider.Step = 1;
+        slider.Value = 33.6;
+        if (slider.Value != 34)
+            throw new InvalidOperationException($"Slider did not round to Precision: {slider.Value}");
+        if (AutomationProperties.GetName(slider) is not { Length: > 0 })
+            throw new InvalidOperationException("Slider has no automation name");
+        host.Children.Remove(slider);
+        UpdateLayout();
+
+        // ---- 表单：规则校验与错误提示 ----
+        var form = new VForm { LabelWidth = 90 };
+        var nameItem = new VFormItem { Label = "名称", IsRequired = true };
+        nameItem.Rules.Add(new VRequiredRule());
+        nameItem.Rules.Add(new VLengthRule { Min = 2, Max = 10 });
+        var input = new VInput();
+        nameItem.Content = input;
+        form.Items.Add(nameItem);
+        host.Children.Add(form);
+        UpdateLayout();
+
+        if (form.Validate() || string.IsNullOrEmpty(nameItem.Error))
+            throw new InvalidOperationException("Form did not report the required error");
+        if (form.Errors.Count != 1)
+            throw new InvalidOperationException($"Form error list mismatch: {form.Errors.Count}");
+
+        input.Text = "a";
+        if (form.Validate() || !nameItem.Error.Contains("2"))
+            throw new InvalidOperationException($"Form did not report the length error: {nameItem.Error}");
+
+        input.Text = "abc";
+        if (!form.Validate() || !string.IsNullOrEmpty(nameItem.Error))
+            throw new InvalidOperationException("Form reported an error for a valid value");
+
+        form.ClearErrors();
+        if (!string.IsNullOrEmpty(nameItem.Error))
+            throw new InvalidOperationException("Form.ClearErrors did not clear the error");
+        host.Children.Remove(form);
+        UpdateLayout();
+
+        // ---- 树选择：选中节点回填值并收起下拉 ----
+        var treeSelect = new VTreeSelect { Width = 240 };
+        var root = new VTreeNode("总部", "hq") { IsExpanded = true };
+        root.Children.Add(new VTreeNode("研发中心", "rd"));
+        treeSelect.ItemsSource = new ObservableCollection<VTreeNode> { root };
+        host.Children.Add(treeSelect);
+        UpdateLayout();
+
+        if (treeSelect.Template.FindName("PART_Tree", treeSelect) is not VTree tree)
+            throw new InvalidOperationException("TreeSelect tree part was not found");
+        if (tree.Items.Count != 1 || tree.Items[0] is not TreeViewItem rootItem)
+            throw new InvalidOperationException("TreeSelect did not build the tree");
+        if (rootItem.Items.Count != 1 || rootItem.Items[0] is not TreeViewItem childItem)
+            throw new InvalidOperationException("TreeSelect did not build the child node");
+
+        childItem.IsSelected = true;
+        UpdateLayout();
+        if (!Equals(treeSelect.SelectedValue, "rd"))
+            throw new InvalidOperationException($"TreeSelect did not fill SelectedValue: {treeSelect.SelectedValue}");
+        if (treeSelect.Template.FindName("PART_Toggle", treeSelect) is ToggleButton { IsChecked: true })
+            throw new InvalidOperationException("TreeSelect did not close the dropdown after selecting");
+        host.Children.Remove(treeSelect);
+        UpdateLayout();
+
+        // ---- 无障碍：纯图标按钮要有名字 ----
+        var picker = ((DatePickerPage)_pages["date-picker"]).FindName("BasicDatePicker") as VDateTimePickerBase;
+        if (picker?.Template.FindName("ClearButton", picker) is Button clearButton &&
+            string.IsNullOrEmpty(AutomationProperties.GetName(clearButton)))
+            throw new InvalidOperationException("Picker clear button has no automation name");
+
+        var rate = ((RatePage)_pages["rate"]).FindName("BasicRate") as VRate;
+        if (rate is not null && string.IsNullOrEmpty(AutomationProperties.GetName(rate)))
+            throw new InvalidOperationException("Rate has no automation name");
     }
 
     private void VerifyPagination()
@@ -2223,16 +2451,17 @@ public partial class MainWindow : VWindow
         UpdateLayout();
         if (Math.Abs(amountHeader.TranslatePoint(new Point(), table).Y - headerY) > 0.5)
             throw new InvalidOperationException("Table header moved during vertical scrolling");
-        if (Math.Abs(actionScroll.VerticalOffset - tableScroll.VerticalOffset) > 0.5)
+        // 表格按项滚动（CanContentScroll=True），操作列按像素滚动，偏移量不能直接比，按滚动比例比
+        if (Math.Abs(ScrollProgress(actionScroll) - ScrollProgress(tableScroll)) > 0.01)
             throw new InvalidOperationException(
-                $"Fixed action rows did not synchronize vertical scrolling: Table={tableScroll.VerticalOffset}, Action={actionScroll.VerticalOffset}, Rows={actionRows.Items.Count}");
+                $"Fixed action rows did not synchronize vertical scrolling: Table={tableScroll.VerticalOffset}/{tableScroll.ScrollableHeight}, Action={actionScroll.VerticalOffset}/{actionScroll.ScrollableHeight}, Rows={actionRows.Items.Count}");
         if (Math.Abs(scrollBar.Value - tableScroll.VerticalOffset) > 0.5)
             throw new InvalidOperationException("Far-right scrollbar did not synchronize with the table");
-        scrollBar.Value = 24;
+        scrollBar.Value = scrollBar.Maximum / 2;
         UpdateLayout();
-        if (Math.Abs(tableScroll.VerticalOffset - 24) > 0.5 || Math.Abs(actionScroll.VerticalOffset - 24) > 0.5)
+        if (Math.Abs(ScrollProgress(tableScroll) - 0.5) > 0.02 || Math.Abs(ScrollProgress(actionScroll) - 0.5) > 0.02)
             throw new InvalidOperationException(
-                $"Far-right scrollbar did not drive the table and action rows: Bar={scrollBar.Value}, Table={tableScroll.VerticalOffset}, Action={actionScroll.VerticalOffset}, TableHeight={table.ActualHeight}, ActionHeight={actionRows.ActualHeight}, BarHeight={scrollBar.ActualHeight}, TableViewport={tableScroll.ViewportHeight}, ActionViewport={actionScroll.ViewportHeight}");
+                $"Far-right scrollbar did not drive the table and action rows: Bar={scrollBar.Value}/{scrollBar.Maximum}, Table={tableScroll.VerticalOffset}/{tableScroll.ScrollableHeight}, Action={actionScroll.VerticalOffset}/{actionScroll.ScrollableHeight}");
 
         tableScroll.ScrollToHorizontalOffset(tableScroll.ScrollableWidth);
         UpdateLayout();
@@ -2266,6 +2495,9 @@ public partial class MainWindow : VWindow
             throw new InvalidOperationException(
                 $"Horizontal ScrollBar thumb is not painted in the table: pixel=({visualCenter[2]},{visualCenter[1]},{visualCenter[0]}), expected=({expectedThumb.R},{expectedThumb.G},{expectedThumb.B}).");
 
+        // 行是虚拟化的：前面为了验滚动条把表格滚到了中间，先滚回顶部再取第一行
+        tableScroll.ScrollToVerticalOffset(0);
+        UpdateLayout();
         var firstRow = table.ItemContainerGenerator.ContainerFromItem(table.Items[0]) as DataGridRow;
         if (firstRow is null)
             throw new InvalidOperationException("Fixed table row was not realized");

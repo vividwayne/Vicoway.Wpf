@@ -36,22 +36,36 @@ public static class VScrollLink
 
         public void SetSource(FrameworkElement? source)
         {
-            if (_source is not null)
-                _source.Loaded -= OnSourceLoaded;
-
+            UnsubscribeSource();
             Disconnect();
             _source = source;
-            if (_source is null)
+            if (_source is null || !_bar.IsLoaded)
                 return;
 
             _source.Loaded += OnSourceLoaded;
-            if (_bar.IsLoaded)
-                Connect();
+            Connect();
         }
 
-        private void OnBarLoaded(object sender, RoutedEventArgs e) => Connect();
+        private void OnBarLoaded(object sender, RoutedEventArgs e)
+        {
+            // 只在滚动条自己加载期间订阅源控件：源控件的 Loaded 会一直吊着本链接，
+            // 而本链接又抓着滚动条——滚动条从视觉树移除后就没法回收了
+            if (_source is not null)
+                _source.Loaded += OnSourceLoaded;
+            Connect();
+        }
 
-        private void OnBarUnloaded(object sender, RoutedEventArgs e) => Disconnect();
+        private void OnBarUnloaded(object sender, RoutedEventArgs e)
+        {
+            UnsubscribeSource();
+            Disconnect();
+        }
+
+        private void UnsubscribeSource()
+        {
+            if (_source is not null)
+                _source.Loaded -= OnSourceLoaded;
+        }
 
         private void OnSourceLoaded(object sender, RoutedEventArgs e)
         {
@@ -105,7 +119,9 @@ public static class VScrollLink
                 _bar.Maximum = Math.Max(0, _viewer.ScrollableHeight);
                 _bar.ViewportSize = Math.Max(0, _viewer.ViewportHeight);
                 _bar.LargeChange = Math.Max(1, _viewer.ViewportHeight);
-                _bar.SmallChange = Math.Max(16, _viewer.ViewportHeight / 8);
+                // 滚动条的取值范围就是 ScrollViewer 自己的单位（按像素或按项），
+                // 步长也按同一单位取：按像素时约为一屏的八分之一，按项时就是一项
+                _bar.SmallChange = Math.Max(1, _viewer.ViewportHeight / 8);
                 _bar.Value = _viewer.VerticalOffset;
 
                 if (GetDriverAutoHide(_bar))
@@ -142,22 +158,35 @@ public static class VScrollLink
 
         public void SetMaster(FrameworkElement? master)
         {
-            if (_master is not null)
-                _master.Loaded -= OnMasterLoaded;
-
+            UnsubscribeMaster();
             Disconnect();
             _master = master;
-            if (_master is null)
+            if (_master is null || !_follower.IsLoaded)
                 return;
 
             _master.Loaded += OnMasterLoaded;
-            if (_follower.IsLoaded)
-                Connect();
+            Connect();
         }
 
-        private void OnLoaded(object sender, RoutedEventArgs e) => Connect();
+        private void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            // 同 DriverLink：只在跟随控件自己加载期间订阅主控件，否则主控件会吊住跟随控件
+            if (_master is not null)
+                _master.Loaded += OnMasterLoaded;
+            Connect();
+        }
 
-        private void OnUnloaded(object sender, RoutedEventArgs e) => Disconnect();
+        private void OnUnloaded(object sender, RoutedEventArgs e)
+        {
+            UnsubscribeMaster();
+            Disconnect();
+        }
+
+        private void UnsubscribeMaster()
+        {
+            if (_master is not null)
+                _master.Loaded -= OnMasterLoaded;
+        }
 
         private void OnMasterLoaded(object sender, RoutedEventArgs e)
         {
@@ -210,13 +239,24 @@ public static class VScrollLink
 
         private void Follow(ScrollViewer from, ScrollViewer to)
         {
-            if (_syncing || Math.Abs(from.VerticalOffset - to.VerticalOffset) < 0.1)
+            if (_syncing)
+                return;
+
+            // 两边的滚动单位可能不同（一个 CanContentScroll 按项、一个按像素），
+            // 直接搬偏移量会让跟随方滚错距离；按「滚到了多少比例」换算才通用
+            var fromRange = from.ScrollableHeight;
+            var toRange = to.ScrollableHeight;
+            if (fromRange <= 0 || toRange <= 0)
+                return;
+
+            var target = from.VerticalOffset / fromRange * toRange;
+            if (Math.Abs(target - to.VerticalOffset) < 0.1)
                 return;
 
             _syncing = true;
             try
             {
-                to.ScrollToVerticalOffset(from.VerticalOffset);
+                to.ScrollToVerticalOffset(target);
             }
             finally
             {

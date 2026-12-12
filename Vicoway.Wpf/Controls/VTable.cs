@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq.Expressions;
 using System.Reflection;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Data;
@@ -138,6 +139,8 @@ public class VTableColumn : DataGridTextColumn
         toggleFactory.SetValue(Control.BorderThicknessProperty, new Thickness(0));
         toggleFactory.SetValue(FrameworkElement.CursorProperty, Cursors.Hand);
         toggleFactory.SetValue(FrameworkElement.ToolTipProperty, "筛选");
+        // 纯图标按钮没有文本内容，屏幕阅读器读不到，补一个名字
+        toggleFactory.SetValue(AutomationProperties.NameProperty, "筛选");
 
         var toggleTemplate = new ControlTemplate(typeof(ToggleButton));
         var borderFactory = new FrameworkElementFactory(typeof(Border));

@@ -44,14 +44,15 @@
                                 <ColumnDefinition Width="34" />
                             </Grid.ColumnDefinitions>
                             <Grid Grid.Column="1" IsHitTestVisible="False">
+                                <!-- 图形要在 16×16 的盒子里居中（画 2..14），否则会比文字和清除按钮低一个像素 -->
                                 <Path x:Name="CalendarIcon"
-                                      Data="M 3,5 L 3,15 L 15,15 L 15,5 Z M 3,9 L 15,9 M 6,3 L 6,6 M 12,3 L 12,6"
+                                      Data="M 2,4 L 2,14 L 14,14 L 14,4 Z M 2,8 L 14,8 M 5,2 L 5,5 M 11,2 L 11,5"
                                       Width="16" Height="16"
                                       Stroke="{DynamicResource VicowayPlaceholderBrush}" StrokeThickness="1.3"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round"
                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 <Path x:Name="ClockIcon"
-                                      Data="M 9,2 A 7,7 0 1 0 9,16 A 7,7 0 1 0 9,2 Z M 9,5 L 9,9 L 12,11"
+                                      Data="M 8,1 A 7,7 0 1 0 8,15 A 7,7 0 1 0 8,1 Z M 8,4 L 8,8 L 11,10"
                                       Width="16" Height="16"
                                       Stroke="{DynamicResource VicowayPlaceholderBrush}" StrokeThickness="1.3"
                                       StrokeStartLineCap="Round" StrokeEndLineCap="Round"
@@ -76,18 +77,19 @@
     </Style>
 
     <Style x:Key="VicowayPickerClearButtonStyle" TargetType="Button">
-        <Setter Property="Width" Value="22" />
-        <Setter Property="Height" Value="22" />
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="ClearBorder" Background="Transparent" CornerRadius="11">
-                        <Grid Width="15" Height="15">
+                    <!-- 按钮和里面的图标都取偶数尺寸：居中时不会差出半个像素，X 才能和文字、图标落在同一条水平线上 -->
+                    <Border x:Name="ClearBorder" Background="Transparent" CornerRadius="12">
+                        <Grid Width="16" Height="16" HorizontalAlignment="Center" VerticalAlignment="Center">
                             <Ellipse Stroke="{DynamicResource VicowayPlaceholderBrush}" StrokeThickness="1.1" />
-                            <Path Data="M 5,5 L 10,10 M 10,5 L 5,10"
+                            <Path Data="M 5,5 L 11,11 M 11,5 L 5,11"
                                   Stroke="{DynamicResource VicowayPlaceholderBrush}" StrokeThickness="1.1"
                                   StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         </Grid>
@@ -103,6 +105,16 @@
     </Style>
 
     <Style x:Key="VicowayPickerComboBoxStyle" TargetType="ComboBox">
+        <!-- 下拉虚拟化：见 VSelect.xaml 里的说明 -->
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate>
+                    <VirtualizingStackPanel VirtualizationMode="Recycling" />
+                </ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Width" Value="62" />
         <Setter Property="Height" Value="32" />
@@ -168,7 +180,8 @@
                                     <DropShadowEffect BlurRadius="10" ShadowDepth="2" Direction="270"
                                                       Color="{DynamicResource VicowayShadowColor}" Opacity="0.12" />
                                 </Border.Effect>
-                                <ScrollViewer MaxHeight="210" VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer MaxHeight="210" VerticalScrollBarVisibility="Auto"
+                                              CanContentScroll="True">
                                     <ItemsPresenter />
                                 </ScrollViewer>
                             </Border>
@@ -363,7 +376,8 @@
                         </Grid>
                         <Button x:Name="ClearButton" Style="{StaticResource VicowayPickerClearButtonStyle}"
                                 HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,34,0"
-                                Visibility="Collapsed" />
+                                Visibility="Collapsed"
+                                ToolTip="清除" AutomationProperties.Name="清除" />
                         <Popup x:Name="Popup" Placement="Bottom"
                                PlacementTarget="{Binding ElementName=Toggle}"
                                AllowsTransparency="True" StaysOpen="True" PopupAnimation="Fade">

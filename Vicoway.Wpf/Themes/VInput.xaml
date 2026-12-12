@@ -78,7 +78,8 @@
                                                   VerticalAlignment="Center" Margin="0,0,6,0"
                                                   IsHitTestVisible="False" />
                                 <Button x:Name="ClearButton" Style="{StaticResource VicowayClearButtonStyle}"
-                                        VerticalAlignment="Center" Visibility="Collapsed" />
+                                        VerticalAlignment="Center" Visibility="Collapsed"
+                                        ToolTip="清除" AutomationProperties.Name="清除" />
                             </StackPanel>
                         </Grid>
                     </Border>

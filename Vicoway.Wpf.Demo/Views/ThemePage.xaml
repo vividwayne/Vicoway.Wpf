@@ -1,0 +1,95 @@
+<views:ExamplePage x:Class="Vicoway.Wpf.Demo.Views.ThemePage"
+                   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   xmlns:views="clr-namespace:Vicoway.Wpf.Demo.Views"
+                   xmlns:co="clr-namespace:Vicoway.Wpf.Controls;assembly=Vicoway.Wpf">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <StackPanel>
+                <TextBlock Text="主题与玻璃" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="配色、玻璃质感、背景氛围三个维度各自独立，可以自由搭配：深色配色 + 玻璃 = 深色玻璃。"
+                           Style="{StaticResource SubTitleStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,22,0,16">
+                <StackPanel>
+                    <TextBlock Text="配色" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="只换颜色令牌，控件模板和行为都不变。" Margin="0,0,0,12"
+                               Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" />
+                    <WrapPanel>
+                        <co:VButton Content="Light" Tag="Light" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="Dark" Tag="Dark" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="High Contrast" Tag="HighContrast" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="Warm 暖色" Tag="Warm" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="Forest 护眼绿" Tag="Forest" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="Nord 冷蓝灰" Tag="Nord" Click="Palette_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="Mono 极简灰" Tag="Mono" Click="Palette_Click" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="玻璃质感" Style="{StaticResource SectionTitleStyle}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
+                        <co:VSwitch x:Name="GlassSwitch" VerticalAlignment="Center"
+                                    Checked="GlassSwitch_Changed" Unchecked="GlassSwitch_Changed" />
+                        <TextBlock Text="开启玻璃磨砂" Margin="10,0,0,0" VerticalAlignment="Center"
+                                   Foreground="{DynamicResource VicowayRegularTextBrush}" />
+                    </StackPanel>
+
+                    <TextBlock Text="预设" Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" />
+                    <WrapPanel Margin="0,6,0,14">
+                        <co:VButton Content="通透" Tag="Clear" Click="Preset_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="标准" Tag="Standard" Click="Preset_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="厚重" Tag="Heavy" Click="Preset_Click" Margin="0,0,10,10" />
+                    </WrapPanel>
+
+                    <TextBlock Text="自由调整（0 ~ 1，改完立即生效）" Foreground="{DynamicResource VicowaySecondaryTextBrush}"
+                               FontSize="13" Margin="0,0,0,8" />
+                    <WrapPanel>
+                        <StackPanel Margin="0,0,20,10">
+                            <TextBlock Text="表面不透明度" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="13" />
+                            <co:VSlider x:Name="OpacityKnob" Minimum="0" Maximum="1" Step="0.05" Precision="2"
+                                             Width="170" ValueChanged="Knob_Changed" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,20,10">
+                            <TextBlock Text="输入框不透明度" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="13" />
+                            <co:VSlider x:Name="InputOpacityKnob" Minimum="0" Maximum="1" Step="0.05" Precision="2"
+                                             Width="170" ValueChanged="Knob_Changed" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,20,10">
+                            <TextBlock Text="磨砂颗粒" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="13" />
+                            <co:VSlider x:Name="FrostKnob" Minimum="0" Maximum="1" Step="0.05" Precision="2"
+                                             Width="170" ValueChanged="Knob_Changed" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,20,10">
+                            <TextBlock Text="描边高光" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="13" />
+                            <co:VSlider x:Name="EdgeKnob" Minimum="0" Maximum="1" Step="0.05" Precision="2"
+                                             Width="170" ValueChanged="Knob_Changed" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,20,10">
+                            <TextBlock Text="投影强度" Foreground="{DynamicResource VicowayRegularTextBrush}" FontSize="13" />
+                            <co:VSlider x:Name="ShadowKnob" Minimum="0" Maximum="1" Step="0.05" Precision="2"
+                                             Width="170" ValueChanged="Knob_Changed" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="背景氛围" Style="{StaticResource SectionTitleStyle}" />
+                    <TextBlock Text="玻璃表面靠窗口背景透出来；弹层是独立窗口，所以始终接近不透明。"
+                               Margin="0,0,0,12" Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" />
+                    <WrapPanel>
+                        <co:VButton Content="无（用配色底色）" Tag="None" Click="Backdrop_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="极光" Tag="Aurora" Click="Backdrop_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="落日" Tag="Sunset" Click="Backdrop_Click" Margin="0,0,10,10" />
+                        <co:VButton Content="海洋" Tag="Ocean" Click="Backdrop_Click" Margin="0,0,10,10" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</views:ExamplePage>

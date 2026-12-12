@@ -1,0 +1,244 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:controls="clr-namespace:Vicoway.Wpf.Controls">
+
+    <!--
+        玻璃磨砂皮肤：给每一个控件套上半透明表面 + 细颗粒 + 上亮下淡的玻璃描边。
+
+        它只负责「质感」，不负责「配色」：语义色、文字色都留给配色主题（Light / Dark / Warm / …），
+        所以玻璃可以和任意配色自由搭配 —— 深色配色 + 玻璃 = 深色玻璃。
+
+        用法（必须在应用级资源里合并，且顺序不能反）：
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/Generic.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Vicoway.Wpf;component/Themes/Glass.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+        推荐直接用主题入口：ThemeManager.ApplyGlass(new GlassOptions())，它会按当前配色算出
+        半透明表面并覆盖本文件里的默认画刷，参数（不透明度 / 颗粒 / 描边 / 投影）可以随时改。
+
+        为什么要先合并 Generic.xaml：下面的控件样式是「重新声明同名样式并 BasedOn 原样式」。
+        BasedOn 靠 StaticResource 按类型 / 按键找到原样式，原样式必须在解析时已经可见。
+
+        写这个文件时守的规矩（详见 docs/pitfalls.md）：
+        · 不复制控件模板 —— 只用 BasedOn 追加画刷 Setter，模板、触发器、部件名一律不动。
+        · 不改任何度量 —— 只改 Background / BorderBrush，不碰 BorderThickness、Padding、
+          Height、CornerRadius。改了度量会动到文字 / 图标 / 清除按钮的对齐（差 1 像素）。
+        · 控件样式里的画刷一律用 DynamicResource —— 运行时调参要靠替换资源生效。
+        · 共享令牌保持 SolidColorBrush —— ThemeColors 按 SolidColorBrush 取值。
+
+        「磨砂」的组成：半透明表面 + 细颗粒 + 上亮下淡描边 + 柔和投影。
+        WPF 无法对单个控件做「背后内容模糊」，真正的通透感要靠窗口自己铺一层背景
+        （壁纸、渐变、模糊图）让半透明表面透出来。弹层是独立窗口，透不出窗口背景，
+        所以弹层用接近不透明的 VicowayPopupBrush 保证文字可读。
+    -->
+
+    <!-- ================= 玻璃默认令牌（ApplyGlass 会按配色和参数覆盖它们） ================= -->
+
+    <Color x:Key="VicowayShadowColor">#1F234A</Color>
+
+    <SolidColorBrush x:Key="VicowaySurfaceBrush" Color="#59FFFFFF" />
+    <SolidColorBrush x:Key="VicowayPopupBrush" Color="#F2FFFFFF" />
+    <SolidColorBrush x:Key="VicowayFillBrush" Color="#66FFFFFF" />
+    <SolidColorBrush x:Key="VicowayFillLightBrush" Color="#4DFFFFFF" />
+    <SolidColorBrush x:Key="VicowaySubtleFillBrush" Color="#33FFFFFF" />
+    <SolidColorBrush x:Key="VicowayAlternatingRowBrush" Color="#26FFFFFF" />
+    <SolidColorBrush x:Key="VicowayLoadingOverlayBrush" Color="#B3FFFFFF" />
+
+    <SolidColorBrush x:Key="VicowayBorderBrush" Color="#99FFFFFF" />
+    <SolidColorBrush x:Key="VicowayBorderLightBrush" Color="#7AFFFFFF" />
+    <SolidColorBrush x:Key="VicowayBorderLighterBrush" Color="#59FFFFFF" />
+    <SolidColorBrush x:Key="VicowayBorderHoverBrush" Color="#E6FFFFFF" />
+
+    <LinearGradientBrush x:Key="VicowayCardBorderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#B3FFFFFF" />
+        <GradientStop Offset="1" Color="#59FFFFFF" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="VicowayCardShadowBrush" Color="#331F234A" />
+    <Thickness x:Key="VicowayCardShadowMargin">0,18,0,-18</Thickness>
+    <sys:Double x:Key="VicowayCardShadowBlur">40</sys:Double>
+
+    <!-- 消息 / 通知卡片的描边（VToast.xaml 里的键） -->
+    <SolidColorBrush x:Key="VicowayToastSuccessBorderBrush" Color="#6612B76A" />
+    <SolidColorBrush x:Key="VicowayToastWarningBorderBrush" Color="#66F79009" />
+    <SolidColorBrush x:Key="VicowayToastDangerBorderBrush" Color="#66F04438" />
+    <SolidColorBrush x:Key="VicowayToastInfoBorderBrush" Color="#66667085" />
+
+    <!-- ================= 玻璃专用画刷（本文件新增，不覆盖共享令牌） ================= -->
+
+    <!-- 磨砂表面：半透明打底 + 8×8 平铺的细颗粒。颗粒是静态画在 DrawingBrush 里的，一次生成到处复用 -->
+    <DrawingBrush x:Key="VicowayGlassSurfaceBrush" TileMode="Tile"
+                  Viewport="0,0,8,8" ViewportUnits="Absolute"
+                  Viewbox="0,0,8,8" ViewboxUnits="Absolute" Stretch="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#59FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,8,8" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#22FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="1,1,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1CFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="4,2,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#26FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="6,5,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1AFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="2,6,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1EFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="7,0,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#18FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,4,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#20FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="3,4,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- 输入类控件用的磨砂表面：比卡片更实一点，保证输入的文字可读 -->
+    <DrawingBrush x:Key="VicowayGlassInputBrush" TileMode="Tile"
+                  Viewport="0,0,8,8" ViewportUnits="Absolute"
+                  Viewbox="0,0,8,8" ViewboxUnits="Absolute" Stretch="None">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#8CFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="0,0,8,8" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#22FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="1,1,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1CFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="4,2,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#26FFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="6,5,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#1AFFFFFF">
+                    <GeometryDrawing.Geometry>
+                        <RectangleGeometry Rect="2,6,1,1" />
+                    </GeometryDrawing.Geometry>
+                </GeometryDrawing>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- 玻璃描边：上沿亮、下沿淡，模拟切面高光。控件边框只有 1px，渐变要够陡才看得出来 -->
+    <LinearGradientBrush x:Key="VicowayGlassEdgeBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#CCFFFFFF" />
+        <GradientStop Offset="0.5" Color="#80FFFFFF" />
+        <GradientStop Offset="1" Color="#4DFFFFFF" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="VicowayGlassEdgeStrongBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#FFFFFFFF" />
+        <GradientStop Offset="1" Color="#B3FFFFFF" />
+    </LinearGradientBrush>
+
+    <!-- 窗口底色：窗口没有 AllowsTransparency 时半透明会直接糊成灰白，所以给一版接近不透明的磨砂白 -->
+    <SolidColorBrush x:Key="VicowayGlassWindowBrush" Color="#E6FFFFFF" />
+
+    <!-- 窗口背景层（极光 / 落日 / 海洋）。窗口用 Background="{DynamicResource VicowayGlassBackdropBrush}" 铺上 -->
+    <SolidColorBrush x:Key="VicowayGlassBackdropBrush" Color="#7C5CFF" />
+
+    <!-- 需要「浮起来」的控件可以直接引用这个投影；不要到处挂 Effect，控件多时很吃性能 -->
+    <DropShadowEffect x:Key="VicowayGlassShadowEffect" BlurRadius="18" ShadowDepth="4" Direction="270"
+                      Color="#331F234A" Opacity="0.22" />
+
+    <!-- ================= 控件级玻璃样式 ================= -->
+    <!--
+        每个样式都是「重新声明同名样式 + BasedOn 原样式」：模板、触发器、部件名全部沿用原样，
+        这里只追加画刷。触发器优先级高于样式 Setter，所以 Primary / Success / 悬停 / 按下这些
+        状态仍由模板触发器和配色令牌决定，不会被这里的表面色盖掉。
+        没列在这里的控件（开关、复选、单选、进度条、评分、步骤条、分割线、折叠面板、走马灯、
+        上传、弹层、消息通知、滚动条等）本身没有可改的表面属性，颜色全部走令牌。
+    -->
+
+    <Style TargetType="{x:Type controls:VButton}" BasedOn="{StaticResource {x:Type controls:VButton}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VCard}" BasedOn="{StaticResource {x:Type controls:VCard}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassSurfaceBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VInput}" BasedOn="{StaticResource {x:Type controls:VInput}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VPasswordBox}" BasedOn="{StaticResource {x:Type controls:VPasswordBox}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VInputNumber}" BasedOn="{StaticResource {x:Type controls:VInputNumber}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VSelect}" BasedOn="{StaticResource {x:Type controls:VSelect}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VTable}" BasedOn="{StaticResource {x:Type controls:VTable}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassSurfaceBrush}" />
+    </Style>
+
+    <!-- 日期 / 时间选择器：输入框的外观来自它自己的 Background / BorderBrush（模板把它们喂给 Toggle） -->
+    <Style TargetType="{x:Type controls:VDateTimePickerBase}"
+           BasedOn="{StaticResource {x:Type controls:VDateTimePickerBase}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style TargetType="{x:Type controls:VWindow}" BasedOn="{StaticResource {x:Type controls:VWindow}}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassWindowBrush}" />
+    </Style>
+
+    <!-- 键控样式同理：键名相同、BasedOn 原样式。范围选择器里的时 / 分 / 秒下拉走的是这个样式 -->
+    <Style x:Key="VicowayPickerComboBoxStyle" TargetType="ComboBox"
+           BasedOn="{StaticResource VicowayPickerComboBoxStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+    <Style x:Key="VicowayTimeSelectStyle" TargetType="{x:Type controls:VTimeSelect}"
+           BasedOn="{StaticResource VicowayTimeSelectStyle}">
+        <Setter Property="Background" Value="{DynamicResource VicowayGlassInputBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource VicowayGlassEdgeBrush}" />
+    </Style>
+
+</ResourceDictionary>

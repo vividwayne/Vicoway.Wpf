@@ -39,7 +39,8 @@
                                                    Foreground="{DynamicResource VicowayTextBrush}" />
 
                                         <Button x:Name="PART_Close" HorizontalAlignment="Right" VerticalAlignment="Center"
-                                                Width="16" Height="16" Cursor="Hand">
+                                                Width="16" Height="16" Cursor="Hand"
+                                                ToolTip="关闭" AutomationProperties.Name="关闭">
                                             <Button.Template>
                                                 <ControlTemplate TargetType="Button">
                                                     <Border Background="Transparent" Padding="0">

@@ -101,7 +101,19 @@
         </Setter>
     </Style>
 
+    <!--
+        下拉列表必须虚拟化：几千条选项时一次性生成全部容器会明显卡顿。
+        虚拟化要求 ItemsPanel 是 VirtualizingStackPanel，并且下拉里的 ScrollViewer 按项滚动
+        （CanContentScroll=True），两者缺一不可。
+    -->
+    <ItemsPanelTemplate x:Key="VicowaySelectItemsPanel">
+        <VirtualizingStackPanel VirtualizationMode="Recycling" />
+    </ItemsPanelTemplate>
+
     <Style TargetType="controls:VSelect">
+        <Setter Property="ItemsPanel" Value="{StaticResource VicowaySelectItemsPanel}" />
+        <Setter Property="VirtualizingStackPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingStackPanel.VirtualizationMode" Value="Recycling" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Height" Value="36" />
@@ -142,20 +154,22 @@
                         </Grid>
                         <Button x:Name="ClearButton" Style="{StaticResource VicowaySelectClearButtonStyle}"
                                 HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0"
-                                Visibility="Collapsed" />
+                                Visibility="Collapsed"
+                                ToolTip="清除" AutomationProperties.Name="清除" />
                         <Border x:Name="FocusBorder" BorderBrush="Transparent" BorderThickness="1"
                                 CornerRadius="4" IsHitTestVisible="False" />
                         <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
                                AllowsTransparency="True" StaysOpen="False" PopupAnimation="Fade">
                             <StackPanel Margin="0,6,0,0" Background="Transparent">
-                                <Border Background="{DynamicResource VicowaySurfaceBrush}" BorderBrush="{DynamicResource VicowayBorderLightBrush}"
+                                <Border Background="{DynamicResource VicowayPopupBrush}" BorderBrush="{DynamicResource VicowayBorderLightBrush}"
                                         BorderThickness="1" CornerRadius="4"
                                         MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="260">
                                     <Border.Effect>
                                         <DropShadowEffect BlurRadius="12" ShadowDepth="2" Direction="270"
                                                           Color="{DynamicResource VicowayShadowColor}" Opacity="0.12" />
                                     </Border.Effect>
-                                    <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto">
+                                    <ScrollViewer MaxHeight="240" VerticalScrollBarVisibility="Auto"
+                                                  CanContentScroll="True">
                                         <ItemsPresenter />
                                     </ScrollViewer>
                                 </Border>

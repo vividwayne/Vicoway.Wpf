@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -376,6 +377,7 @@ public class VRate : Control
             _starsHost.MouseLeave -= StarsHost_MouseLeave;
             _starsHost.MouseLeftButtonDown -= StarsHost_MouseDown;
             _starsHost.MouseLeftButtonUp -= StarsHost_MouseUp;
+            _starsHost.LostMouseCapture -= StarsHost_LostMouseCapture;
         }
 
         _starsHost = GetTemplateChild("PART_Stars") as StackPanel;
@@ -387,6 +389,7 @@ public class VRate : Control
             _starsHost.MouseLeave += StarsHost_MouseLeave;
             _starsHost.MouseLeftButtonDown += StarsHost_MouseDown;
             _starsHost.MouseLeftButtonUp += StarsHost_MouseUp;
+            _starsHost.LostMouseCapture += StarsHost_LostMouseCapture;
         }
 
         RebuildStars();
@@ -434,6 +437,11 @@ public class VRate : Control
     protected override void OnLostMouseCapture(MouseEventArgs e)
     {
         base.OnLostMouseCapture(e);
+        ResetCapture();
+    }
+
+    private void ResetCapture()
+    {
         _captured = false;
         _hoverValue = null;
         UpdateStars();
@@ -519,8 +527,16 @@ public class VRate : Control
         return ResolveIcon(HighIcon);
     }
 
+    /// <summary>星形没有文本内容，屏幕阅读器读不到；调用方自己设过名字就不覆盖。</summary>
+    private void UpdateAutomationName()
+    {
+        if (ReadLocalValue(AutomationProperties.NameProperty) == DependencyProperty.UnsetValue)
+            AutomationProperties.SetName(this, $"评分 {Value:0.##} / {Max}");
+    }
+
     private void UpdateText()
     {
+        UpdateAutomationName();
         if (_textBlock == null)
             return;
         var show = (ShowText || ShowScore) && Value > 0;
@@ -604,7 +620,10 @@ public class VRate : Control
         Focus();
         var preview = PointerToValue(e.GetPosition(_starsHost).X);
         _hoverValue = preview;
-        _captured = CaptureMouse();
+        // 捕获必须落在 _starsHost 上：MouseMove / MouseUp 的处理器都挂在它身上。
+        // 抓在本控件上时，捕获元素的路由不包含子元素，MouseUp 永远到不了 _starsHost，
+        // 鼠标捕获就再也放不掉——整个窗口的鼠标输入都会卡在这个评分控件上。
+        _captured = _starsHost.CaptureMouse();
         if (Clearable && Math.Abs(preview - Value) < 0.001)
             SetCurrentValue(ValueProperty, 0d);
         else
@@ -618,8 +637,10 @@ public class VRate : Control
         if (!_captured)
             return;
         _captured = false;
-        ReleaseMouseCapture();
+        _starsHost?.ReleaseMouseCapture();
     }
+
+    private void StarsHost_LostMouseCapture(object sender, MouseEventArgs e) => ResetCapture();
 
     private void StarsHost_MouseLeave(object sender, MouseEventArgs e)
     {

@@ -30,7 +30,8 @@
                             </Grid.ColumnDefinitions>
                             <Button x:Name="PART_DecreaseButton" Grid.Column="0" Width="36"
                                     Background="Transparent" BorderThickness="0" Padding="0"
-                                    Cursor="Hand" FocusVisualStyle="{x:Null}">
+                                    Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                    ToolTip="减少" AutomationProperties.Name="减少">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="DecreaseBd" Background="{DynamicResource VicowayFillBrush}"
@@ -65,7 +66,8 @@
                                      FocusVisualStyle="{x:Null}" />
                             <Button x:Name="PART_IncreaseButton" Grid.Column="2" Width="36"
                                     Background="Transparent" BorderThickness="0" Padding="0"
-                                    Cursor="Hand" FocusVisualStyle="{x:Null}">
+                                    Cursor="Hand" FocusVisualStyle="{x:Null}"
+                                    ToolTip="增加" AutomationProperties.Name="增加">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
                                         <Border x:Name="IncreaseBd" Background="{DynamicResource VicowayFillBrush}"
