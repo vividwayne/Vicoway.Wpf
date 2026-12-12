@@ -1,6 +1,11 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
     <Color x:Key="VicowayShadowColor">#000000</Color>
+    <!-- 卡片投影：一张向下偏移的模糊色块，Margin 的 Top 是偏移量，Bottom 取负值抵消占位 -->
+    <SolidColorBrush x:Key="VicowayCardShadowBrush" Color="#1A000000" />
+    <Thickness x:Key="VicowayCardShadowMargin">0,2,0,-2</Thickness>
+    <sys:Double x:Key="VicowayCardShadowBlur">18</sys:Double>
     <SolidColorBrush x:Key="VicowayPrimaryBrush" Color="#409EFF" />
     <SolidColorBrush x:Key="VicowayPrimaryHoverBrush" Color="#66B1FF" />
     <SolidColorBrush x:Key="VicowayPrimaryPressedBrush" Color="#3A8EE6" />
@@ -44,6 +49,8 @@
     <SolidColorBrush x:Key="VicowayDisabledBrush" Color="#C0C4CC" />
     <SolidColorBrush x:Key="VicowayOnPrimaryBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="VicowaySurfaceBrush" Color="#FFFFFF" />
+    <!-- 弹层不跟随窗口透明度，否则下拉菜单会直接透出不可读的桌面 -->
+    <SolidColorBrush x:Key="VicowayPopupBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="VicowayFillBrush" Color="#F5F7FA" />
     <SolidColorBrush x:Key="VicowayFillLightBrush" Color="#FAFAFA" />
     <SolidColorBrush x:Key="VicowaySubtleFillBrush" Color="#F8FAFC" />
@@ -54,6 +61,8 @@
     <SolidColorBrush x:Key="VicowayThumbBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="VicowayBorderBrush" Color="#DCDFE6" />
     <SolidColorBrush x:Key="VicowayBorderLightBrush" Color="#E4E7ED" />
+    <!-- 卡片描边单独一个令牌：玻璃主题会把它换成上亮下暗的渐变 -->
+    <SolidColorBrush x:Key="VicowayCardBorderBrush" Color="#E4E7ED" />
     <SolidColorBrush x:Key="VicowayBorderLighterBrush" Color="#EBEEF5" />
     <SolidColorBrush x:Key="VicowayBorderHoverBrush" Color="#C0C4CC" />
 </ResourceDictionary>

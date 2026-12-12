@@ -44,6 +44,7 @@
     <SolidColorBrush x:Key="VicowayDisabledBrush" Color="#5F6367" />
     <SolidColorBrush x:Key="VicowayOnPrimaryBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="VicowaySurfaceBrush" Color="#1F2329" />
+    <SolidColorBrush x:Key="VicowayPopupBrush" Color="#1F2329" />
     <SolidColorBrush x:Key="VicowayFillBrush" Color="#181B20" />
     <SolidColorBrush x:Key="VicowayFillLightBrush" Color="#22262C" />
     <SolidColorBrush x:Key="VicowaySubtleFillBrush" Color="#24282F" />
@@ -54,6 +55,7 @@
     <SolidColorBrush x:Key="VicowayThumbBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="VicowayBorderBrush" Color="#3A3F47" />
     <SolidColorBrush x:Key="VicowayBorderLightBrush" Color="#2E333B" />
+    <SolidColorBrush x:Key="VicowayCardBorderBrush" Color="#2E333B" />
     <SolidColorBrush x:Key="VicowayBorderLighterBrush" Color="#282D35" />
     <SolidColorBrush x:Key="VicowayBorderHoverBrush" Color="#5F6367" />
 </ResourceDictionary>

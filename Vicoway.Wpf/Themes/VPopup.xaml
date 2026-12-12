@@ -35,11 +35,11 @@
 
                     <ControlTemplate.Triggers>
                         <Trigger Property="PopupEffect" Value="Light">
-                            <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource VicowaySurfaceBrush}" />
+                            <Setter TargetName="Bubble" Property="Background" Value="{DynamicResource VicowayPopupBrush}" />
                             <Setter TargetName="Bubble" Property="BorderBrush" Value="{DynamicResource VicowayBorderLightBrush}" />
                             <Setter TargetName="Bubble" Property="BorderThickness" Value="1" />
                             <Setter TargetName="Bubble" Property="Padding" Value="12,10" />
-                            <Setter TargetName="PART_Arrow" Property="Fill" Value="{DynamicResource VicowaySurfaceBrush}" />
+                            <Setter TargetName="PART_Arrow" Property="Fill" Value="{DynamicResource VicowayPopupBrush}" />
                             <!-- 浅色下箭头是白底白箭头，必须描边才看得出是箭头，否则只剩一个"边框断裂"的缺口 -->
                             <Setter TargetName="PART_Arrow" Property="Stroke" Value="{DynamicResource VicowayBorderLightBrush}" />
                             <Setter TargetName="PART_Arrow" Property="StrokeThickness" Value="1" />

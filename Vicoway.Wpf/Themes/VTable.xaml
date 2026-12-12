@@ -146,64 +146,136 @@
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource VicowayTableHeaderStyle}" />
         <Setter Property="CellStyle" Value="{StaticResource VicowayTableCellStyle}" />
         <Setter Property="RowStyle" Value="{StaticResource VicowayTableRowStyle}" />
+        <!-- DataGrid 默认样式上的滚动约定。VTable 的隐式样式没有 BasedOn DataGrid，不写的话 CanContentScroll 会回到 false -->
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+        <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="controls:VTable">
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
-                        <Border x:Name="HeaderBorder" Grid.Row="0" Background="{DynamicResource VicowaySurfaceBrush}"
-                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,1" ClipToBounds="True">
-                            <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter" />
-                        </Border>
-                        <Border x:Name="TableBorder" Grid.Row="1" Background="{TemplateBinding Background}"
+                        <Border Grid.Row="0" Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                            <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False"
+                            <!-- 列头必须放在 DG_ScrollViewer 的模板里，不能和它平级。
+                                 DataGridCellsPanel.ComputeCellsPanelHorizontalOffset 会对 InternalScrollHost 调用 TransformToAncestor，
+                                 列头单元格面板不在这棵子树里就会抛「指定的 Visual 不是此 Visual 的上级」。 -->
+                            <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False" CanContentScroll="True"
                                           VerticalScrollBarVisibility="{TemplateBinding VerticalScrollBarVisibility}"
                                           HorizontalScrollBarVisibility="{TemplateBinding HorizontalScrollBarVisibility}">
+                                <ScrollViewer.Template>
+                                    <ControlTemplate TargetType="ScrollViewer">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto" />
+                                                <RowDefinition Height="*" />
+                                                <RowDefinition Height="Auto" />
+                                            </Grid.RowDefinitions>
+
+                                            <Button Command="{x:Static DataGrid.SelectAllCommand}"
+                                                    Focusable="False"
+                                                    Style="{DynamicResource {ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}}"
+                                                    Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.All}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
+                                                    Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                            <Border Grid.Column="1" Background="{DynamicResource VicowaySurfaceBrush}"
+                                                    BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"
+                                                    BorderThickness="0,0,0,1" ClipToBounds="True">
+                                                <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
+                                                                                Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                            </Border>
+
+                                            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.ColumnSpan="2" Grid.Row="1"
+                                                                    CanContentScroll="{TemplateBinding CanContentScroll}" />
+                                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="2" Grid.Row="1" Orientation="Vertical"
+                                                       ViewportSize="{TemplateBinding ViewportHeight}"
+                                                       Maximum="{TemplateBinding ScrollableHeight}"
+                                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                                       Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                            <Grid Grid.Column="1" Grid.Row="2">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding NonFrozenColumnsViewportHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Column="1" Orientation="Horizontal"
+                                                           ViewportSize="{TemplateBinding ViewportWidth}"
+                                                           Maximum="{TemplateBinding ScrollableWidth}"
+                                                           Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
+                                                           Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                                            </Grid>
+
+                                            <Border Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3"
+                                                    Background="{DynamicResource VicowayLoadingOverlayBrush}" IsHitTestVisible="False">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsLoading, RelativeSource={RelativeSource AncestorType={x:Type controls:VTable}}}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Ellipse Width="34" Height="34" Stroke="{DynamicResource VicowayPrimaryBrush}" StrokeThickness="3"
+                                                             StrokeDashArray="18,40" RenderTransformOrigin="0.5,0.5">
+                                                        <Ellipse.RenderTransform>
+                                                            <RotateTransform Angle="0" />
+                                                        </Ellipse.RenderTransform>
+                                                        <Ellipse.Triggers>
+                                                            <EventTrigger RoutedEvent="Loaded">
+                                                                <BeginStoryboard>
+                                                                    <Storyboard>
+                                                                        <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Angle"
+                                                                                         From="0" To="360" Duration="0:0:0.8"
+                                                                                         RepeatBehavior="Forever" />
+                                                                    </Storyboard>
+                                                                </BeginStoryboard>
+                                                            </EventTrigger>
+                                                        </Ellipse.Triggers>
+                                                    </Ellipse>
+                                                    <TextBlock Text="加载中..." Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" Margin="0,12,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                            <Border Grid.Row="1" Grid.RowSpan="2" Grid.ColumnSpan="3"
+                                                    Background="{DynamicResource VicowaySurfaceBrush}" IsHitTestVisible="False">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding HasItems, RelativeSource={RelativeSource AncestorType={x:Type controls:VTable}}}" Value="False" />
+                                                                    <Condition Binding="{Binding IsLoading, RelativeSource={RelativeSource AncestorType={x:Type controls:VTable}}}" Value="False" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Path Data="M 3,4 L 17,4 L 17,16 L 3,16 Z M 3,9 L 17,9 M 8,4 L 8,9 M 13,4 L 13,9"
+                                                          Width="32" Height="32" Stretch="Uniform" Stroke="{DynamicResource VicowayDisabledBrush}" StrokeThickness="1.2" />
+                                                    <TextBlock Text="{Binding EmptyText, RelativeSource={RelativeSource AncestorType={x:Type controls:VTable}}}"
+                                                               Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" Margin="0,12,0,0" />
+                                                </StackPanel>
+                                            </Border>
+                                        </Grid>
+                                    </ControlTemplate>
+                                </ScrollViewer.Template>
                                 <ItemsPresenter x:Name="PART_RowsPresenter"
                                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </ScrollViewer>
                         </Border>
 
-                        <Border Grid.Row="1" x:Name="LoadingLayer" Background="{DynamicResource VicowayLoadingOverlayBrush}"
-                                IsHitTestVisible="False" Visibility="Collapsed">
-                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Ellipse Width="34" Height="34" Stroke="{DynamicResource VicowayPrimaryBrush}" StrokeThickness="3"
-                                         StrokeDashArray="18,40" RenderTransformOrigin="0.5,0.5">
-                                    <Ellipse.RenderTransform>
-                                        <RotateTransform Angle="0" />
-                                    </Ellipse.RenderTransform>
-                                    <Ellipse.Triggers>
-                                        <EventTrigger RoutedEvent="Loaded">
-                                            <BeginStoryboard>
-                                                <Storyboard>
-                                                    <DoubleAnimation Storyboard.TargetProperty="RenderTransform.Angle"
-                                                                     From="0" To="360" Duration="0:0:0.8"
-                                                                     RepeatBehavior="Forever" />
-                                                </Storyboard>
-                                            </BeginStoryboard>
-                                        </EventTrigger>
-                                    </Ellipse.Triggers>
-                                </Ellipse>
-                                <TextBlock Text="加载中..." Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13" Margin="0,12,0,0" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border Grid.Row="1" x:Name="EmptyLayer" Background="{DynamicResource VicowaySurfaceBrush}"
-                                IsHitTestVisible="False" Visibility="Collapsed">
-                            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                <Path Data="M 3,4 L 17,4 L 17,16 L 3,16 Z M 3,9 L 17,9 M 8,4 L 8,9 M 13,4 L 13,9"
-                                      Width="32" Height="32" Stretch="Uniform" Stroke="{DynamicResource VicowayDisabledBrush}" StrokeThickness="1.2" />
-                                <TextBlock Text="{TemplateBinding EmptyText}" Foreground="{DynamicResource VicowaySecondaryTextBrush}" FontSize="13"
-                                           Margin="0,12,0,0" />
-                            </StackPanel>
-                        </Border>
-
-                        <Border x:Name="PaginationFooter" Grid.Row="2" Background="{DynamicResource VicowaySurfaceBrush}"
+                        <Border x:Name="PaginationFooter" Grid.Row="1" Background="{DynamicResource VicowaySurfaceBrush}"
                                 BorderBrush="{DynamicResource VicowayBorderLightBrush}" BorderThickness="0,1,0,0" Padding="12,10"
                                 Visibility="Collapsed">
                             <controls:VPagination HorizontalAlignment="Right"
@@ -214,16 +286,6 @@
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsLoading" Value="True">
-                            <Setter TargetName="LoadingLayer" Property="Visibility" Value="Visible" />
-                        </Trigger>
-                        <MultiTrigger>
-                            <MultiTrigger.Conditions>
-                                <Condition Property="HasItems" Value="False" />
-                                <Condition Property="IsLoading" Value="False" />
-                            </MultiTrigger.Conditions>
-                            <Setter TargetName="EmptyLayer" Property="Visibility" Value="Visible" />
-                        </MultiTrigger>
                         <Trigger Property="ShowPagination" Value="True">
                             <Setter TargetName="PaginationFooter" Property="Visibility" Value="Visible" />
                         </Trigger>

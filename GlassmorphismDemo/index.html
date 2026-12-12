@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Aurora Glass · 透明磨砂 Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+    <div class="grid-layer"></div>
+    <div class="noise-layer"></div>
+  </div>
+
+  <header class="topbar glass">
+    <a class="brand" href="#" aria-label="Aurora Glass 首页">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.5 19 7.4v9.2L12 20.5 5 16.6V7.4L12 3.5Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="m5.4 7.6 6.6 3.8 6.6-3.8M12 11.4v8.7" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </span>
+      <span>Aurora Glass</span>
+    </a>
+
+    <nav class="top-actions" aria-label="背景主题">
+      <button class="theme-button is-active" type="button" data-theme="aurora">极光</button>
+      <button class="theme-button" type="button" data-theme="sunset">落日</button>
+      <button class="theme-button" type="button" data-theme="ocean">深海</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section class="hero glass">
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        GLASSMORPHISM PLAYGROUND
+      </div>
+      <h1>让界面，<br /><span>通透一点。</span></h1>
+      <p class="hero-copy">
+        用背景模糊、半透明层级和细腻高光，做出轻盈又有质感的玻璃界面。
+        拖动下方滑杆，实时调整你的磨砂效果。
+      </p>
+
+      <div class="hero-actions">
+        <button class="primary-button" id="copyButton" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 9V6.8A1.8 1.8 0 0 1 10.8 5h6.4A1.8 1.8 0 0 1 19 6.8v6.4a1.8 1.8 0 0 1-1.8 1.8H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="5" y="9" width="10" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          复制当前 CSS
+        </button>
+        <button class="ghost-button" id="compareButton" type="button" aria-pressed="false">
+          <span class="compare-dot"></span>
+          关闭磨砂对比
+        </button>
+      </div>
+
+      <div class="hero-meta">
+        <div>
+          <span class="meta-label">渲染方式</span>
+          <strong>backdrop-filter</strong>
+        </div>
+        <div>
+          <span class="meta-label">适用场景</span>
+          <strong>卡片 / 弹窗 / 导航</strong>
+        </div>
+        <div>
+          <span class="meta-label">依赖</span>
+          <strong>0 依赖</strong>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-stack">
+      <section class="focus-card glass">
+        <div class="card-heading">
+          <div>
+            <span class="mini-label">TODAY'S FOCUS</span>
+            <h2>保持专注</h2>
+          </div>
+          <span class="icon-chip">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="progress-ring" style="--progress: 72">
+          <div class="progress-inner">
+            <strong>72<span>%</span></strong>
+            <small>今日完成</small>
+          </div>
+        </div>
+
+        <div class="focus-footer">
+          <span>再做 2 项就达标</span>
+          <span class="trend">+18%</span>
+        </div>
+      </section>
+
+      <section class="music-card glass">
+        <div class="album-art" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="music-info">
+          <span class="mini-label">NOW PLAYING</span>
+          <strong>Weightless</strong>
+          <small>Marconi Union</small>
+        </div>
+        <button class="play-button" type="button" aria-label="播放或暂停">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.8v12.4a1 1 0 0 0 1.52.85l9.3-6.2a1 1 0 0 0 0-1.7l-9.3-6.2A1 1 0 0 0 8 5.8Z"/>
+          </svg>
+        </button>
+        <div class="wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="control-panel glass" aria-label="磨砂效果控制面板">
+    <div class="control-title">
+      <span class="control-icon">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M5 7h14M5 17h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="9" cy="7" r="2.2" fill="var(--panel-bg)" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="15" cy="17" r="2.2" fill="var(--panel-bg)" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </span>
+      <div>
+        <strong>实时调参</strong>
+        <small>调到你喜欢的手感</small>
+      </div>
+    </div>
+
+    <label class="range-control">
+      <span>模糊强度 <output id="blurValue" for="blurRange">18px</output></span>
+      <input id="blurRange" type="range" min="0" max="40" value="18" />
+    </label>
+
+    <label class="range-control">
+      <span>透明度 <output id="opacityValue" for="opacityRange">16%</output></span>
+      <input id="opacityRange" type="range" min="4" max="60" value="16" />
+    </label>
+
+    <label class="range-control">
+      <span>圆角 <output id="radiusValue" for="radiusRange">28px</output></span>
+      <input id="radiusRange" type="range" min="0" max="48" value="28" />
+    </label>
+
+    <label class="range-control">
+      <span>饱和度 <output id="saturationValue" for="saturationRange">150%</output></span>
+      <input id="saturationRange" type="range" min="80" max="220" value="150" />
+    </label>
+
+    <button class="reset-button" id="resetButton" type="button" title="恢复默认参数">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4.8 9A7.5 7.5 0 1 1 5 15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M4.8 4.8V9H9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      重置
+    </button>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
